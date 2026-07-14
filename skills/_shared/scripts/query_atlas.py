@@ -13,6 +13,7 @@ from typing import Any, Iterable
 ATLAS_DIR = Path(__file__).resolve().parents[1] / "atlas"
 REGISTRIES = {
     "datasets": ATLAS_DIR / "datasets.jsonl",
+    "literature": ATLAS_DIR / "literature.jsonl",
     "methods": ATLAS_DIR / "methods.jsonl",
 }
 
@@ -80,6 +81,8 @@ def render_table(records: list[dict[str, Any]], registry: str) -> str:
         return "No matching records."
     if registry == "datasets":
         fields = ["id", "title", "disease", "assays", "accessions", "access"]
+    elif registry == "literature":
+        fields = ["year", "paper_role", "primary_topic", "authors_short", "title", "pmid"]
     else:
         fields = ["id", "name", "signal_family", "input_formats", "license", "status"]
 
@@ -126,6 +129,9 @@ def main() -> int:
     parser.add_argument("--assay", help="shortcut for --where assay=VALUE")
     parser.add_argument("--disease", help="shortcut for --where disease=VALUE")
     parser.add_argument("--input-format", help="shortcut for --where input_formats=VALUE")
+    parser.add_argument("--topic", help="shortcut for --where primary_topic=VALUE")
+    parser.add_argument("--role", help="shortcut for --where paper_role=VALUE")
+    parser.add_argument("--year", help="shortcut for --where year=VALUE")
     parser.add_argument("--format", choices=("table", "json", "jsonl"), default="table")
     args = parser.parse_args()
 
@@ -134,9 +140,16 @@ def main() -> int:
         if args.assay:
             clauses.append(("assays", args.assay))
         if args.disease:
-            clauses.append(("disease", args.disease))
+            field = "disease_context" if args.registry == "literature" else "disease"
+            clauses.append((field, args.disease))
         if args.input_format:
             clauses.append(("input_formats", args.input_format))
+        if args.topic:
+            clauses.append(("primary_topic", args.topic))
+        if args.role:
+            clauses.append(("paper_role", args.role))
+        if args.year:
+            clauses.append(("year", args.year))
         records = filter_records(load_jsonl(REGISTRIES[args.registry]), args.text, clauses)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

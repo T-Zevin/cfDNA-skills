@@ -1,6 +1,6 @@
 # Contributing to cfDNA Skills
 
-Thank you for improving a shared, auditable layer for cfDNA research. Contributions may be new evidence records, compatibility rules, deterministic checks, eval cases, documentation, or a derivative skill.
+Thank you for improving a shared, reusable layer for cfDNA research. Contributions may be new literature, evidence records, compatibility rules, deterministic checks, eval cases, documentation, or a derivative skill.
 
 ## Before opening a pull request
 
@@ -19,6 +19,16 @@ python -m unittest discover -s tests -v
 ## Evidence Atlas records
 
 Keep each JSONL record on one line. Prefer stable identifiers and official URLs. Describe exact inputs, assay assumptions, known limitations, and implementation status. A method that exists is not automatically compatible with a proposed dataset.
+
+### Literature suggestions
+
+Propose literature with a DOI or PMID, one primary role, one primary topic, and a one-sentence reuse case. Favor papers that established a signal, introduced a reusable method, independently validated a claim, benchmarked a workflow, or released a resource. Metadata should match PubMed and the publisher record.
+
+After changing `skills/_shared/atlas/literature.jsonl`, rebuild the public exports:
+
+```bash
+python scripts/build_literature_outputs.py
+```
 
 ## Skill changes
 

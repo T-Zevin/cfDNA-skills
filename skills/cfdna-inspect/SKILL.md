@@ -45,7 +45,7 @@ For each requested signal confirm:
 
 ### 4. Build the compatibility matrix
 
-Use the shared [compatibility rules](../_shared/atlas/compatibility-rules.json). Do not treat them as exhaustive; verify method-specific requirements in primary documentation.
+Use the shared [compatibility rules](../_shared/atlas/compatibility-rules.json). When a readiness decision depends on a published signal definition or assay requirement, search the shared literature registry for the original method and validation evidence. Do not treat the Atlas as exhaustive; verify method-specific requirements in primary documentation.
 
 ### 5. Deliver the certificate
 

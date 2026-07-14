@@ -38,6 +38,13 @@ Collect or mark unavailable:
 - cohort exclusions and train/validation/test partitions;
 - source data behind each target figure or table.
 
+Search the shared literature registry by title, PMID, DOI, topic, or method family to connect the target paper with its original method paper, validation studies, official implementation, and public data record:
+
+```bash
+python ../_shared/scripts/query_atlas.py literature --text "paper title or PMID"
+python ../_shared/scripts/query_atlas.py literature --topic "end motifs"
+```
+
 For a local repository, run `scripts/inventory_repository.py` to create a deterministic artifact inventory.
 
 ### 3. Reconstruct the dependency chain

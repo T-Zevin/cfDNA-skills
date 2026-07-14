@@ -1,6 +1,16 @@
 # Evidence Atlas schema and review guide
 
-The alpha Atlas uses line-delimited JSON for method and dataset records plus a JSON array for compatibility rules. This keeps records diffable, searchable with standard tools, and usable without a database.
+The Atlas uses line-delimited JSON for literature, method, and dataset records plus a JSON array for compatibility rules. This keeps records diffable, searchable with standard tools, and usable without a database.
+
+## Literature records
+
+Required by validation:
+
+- publication identity: `id`, `title`, `authors`, `year`, `journal`, `pmid`, and `publication_stage`;
+- curation fields: `paper_role`, `authority_basis`, and `primary_topic`;
+- provenance fields: `paper_url`, `source_urls`, `status`, and `verified_on`.
+
+Recommended fields include DOI and PMCID, topic tags, applications, disease context, biospecimen, assays, linked method IDs, official code, and data accessions. Assign one primary role—Landmark, Method, Independent validation, Benchmark, Resource, Guideline, Review, or Emerging—and use topic tags for cross-cutting relevance. Preprints must be labeled with `publication_stage: Preprint` and normally use the Emerging role. See the full [literature registry schema](../literature/schema.md).
 
 ## Dataset records
 
@@ -43,4 +53,4 @@ python skills/_shared/scripts/validate_atlas.py
 python scripts/validate_repo.py
 ```
 
-Pull requests should add an eval when a new record or compatibility rule changes a scientific recommendation.
+Pull requests should rebuild literature exports when the literature registry changes and add an eval when a new record or compatibility rule changes a scientific recommendation.

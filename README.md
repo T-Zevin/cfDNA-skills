@@ -6,18 +6,19 @@
   <a href="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml"><img src="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-0B7285.svg" alt="Apache-2.0 License"></a>
   <img src="https://img.shields.io/badge/AI%20Skills-3-6F42C1.svg" alt="Three AI Skills">
-  <img src="https://img.shields.io/badge/Evidence%20Atlas-Versioned-167D8D.svg" alt="Versioned Evidence Atlas">
+  <a href="literature/README.md"><img src="https://img.shields.io/badge/Literature%20Atlas-76%20reviewed-167D8D.svg" alt="76 reviewed literature records"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Pull requests welcome"></a>
 </p>
 
 <p align="center">
-  <strong>An evidence-grounded AI skill suite built for cell-free DNA research.</strong><br>
+  <strong>AI skills and a curated evidence atlas for cfDNA research.</strong><br>
   Design stronger studies, reconstruct published methods, and establish data readiness from one extensible system.
 </p>
 
 <p align="center">
   <a href="README_CN.md">中文</a> ·
   <a href="#the-three-skills">Skills</a> ·
+  <a href="#literature-atlas">Literature</a> ·
   <a href="#evidence-atlas">Evidence Atlas</a> ·
   <a href="#examples">Examples</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -94,6 +95,18 @@ bash scripts/install-codex-skills.sh --check
 
 Install `skills/_shared` and all `skills/cfdna-*` directories as siblings in the agent's skill directory. The shared structure gives every skill access to the same evidence policy, terminology, Atlas, schemas, and deterministic tools.
 
+## Repository map
+
+| Directory | Purpose |
+|---|---|
+| [`skills/`](skills) | The three public skills plus their shared evidence, schemas, and tools |
+| [`literature/`](literature) | Browsable, spreadsheet, TSV, BibTeX, and machine-readable literature index |
+| [`examples/`](examples) | Ready-to-open examples of each signature artifact |
+| [`evals/`](evals) | Behavioral evaluation cases for the three skills |
+| [`docs/`](docs) | Design principles, Atlas schema, and roadmap |
+| [`scripts/`](scripts) | Installation, validation, and export builders |
+| [`tests/`](tests) | Deterministic tests and fixtures |
+
 ## Signature outputs
 
 ### cfDNA Research Passport
@@ -108,12 +121,27 @@ A paper-to-protocol reconstruction containing the artifact inventory, dependency
 
 An analysis-specific readiness record containing file and metadata findings, compatibility decisions, cohort structure, technical requirements, and release conditions.
 
+## Literature Atlas
+
+The [cfDNA Literature Atlas](literature/README.md) turns the field's core literature into a reusable product layer: **76 reviewed records from 1997–2025**, classified as landmarks, methods, independent validations, benchmarks, resources, guidance, and reviews.
+
+| Use it as | Open |
+|---|---|
+| GitHub reading map | [Markdown index](literature/cfdna-literature-index.md) |
+| Filterable research table | [Excel workbook](literature/cfdna-literature-index.xlsx) |
+| R/Python/database input | [TSV index](literature/cfdna-literature-index.tsv) |
+| Reference-manager library | [BibTeX](literature/references.bib) |
+| Agent knowledge source | [JSONL registry](skills/_shared/atlas/literature.jsonl) |
+
+Each record connects the paper to its practical role, topic, application, assay, DOI, PubMed record, and—when available—official code and data.
+
 ## Evidence Atlas
 
 The shared [`Evidence Atlas`](skills/_shared/atlas) is the knowledge backbone of cfDNA Skills. It currently includes:
 
 - method records with signal families, inputs, outputs, implementations, licenses, requirements, and quality considerations;
 - dataset records with cohorts, assays, accessions, access conditions, reuse scenarios, and source links;
+- literature records linking landmark evidence, methods, validations, benchmarks, resources, code, and data;
 - compatibility rules that connect scientific questions to required data and metadata;
 - structured schemas and controlled decision terminology.
 
@@ -122,10 +150,11 @@ Search it locally:
 ```bash
 python skills/_shared/scripts/query_atlas.py methods --text fragment --input-format bam
 python skills/_shared/scripts/query_atlas.py datasets --disease cancer
+python skills/_shared/scripts/query_atlas.py literature --topic methylation --role method
 python skills/_shared/scripts/validate_atlas.py
 ```
 
-See the [Atlas schema and review guide](docs/atlas-schema.md) to add a method, dataset, or compatibility rule.
+See the [Atlas schema and review guide](docs/atlas-schema.md) to add literature, a method, a dataset, or a compatibility rule.
 
 ## Deterministic tools
 
@@ -155,7 +184,7 @@ python skills/_shared/scripts/render_artifact.py input.json output.html
 
 cfDNA Skills is designed for community extension. You can:
 
-- add a new method or public dataset to the Evidence Atlas;
+- add a high-value paper, method, or public dataset to the Evidence Atlas;
 - build a cancer-, assay-, or workflow-specific derivative skill;
 - contribute benchmark cases and cross-implementation comparisons;
 - connect the structured outputs to Nextflow, Snakemake, WDL, reports, or web applications;

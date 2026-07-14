@@ -50,9 +50,10 @@ Use the shared deterministic query tool rather than manually scanning the regist
 ```bash
 python ../_shared/scripts/query_atlas.py datasets --text cancer --assay low-pass-wgs
 python ../_shared/scripts/query_atlas.py methods --text fragment --input-format bam
+python ../_shared/scripts/query_atlas.py literature --topic fragmentomics --role method
 ```
 
-Treat results as curated leads. Recheck access, license, version, maintenance, and exact cohort details against primary sources.
+Use the literature registry to identify field-defining studies, method papers, independent validations, benchmarks, and reusable resources before prioritizing an analysis. Treat all Atlas results as curated leads, then recheck access, license, version, maintenance, and exact cohort details against primary sources.
 
 ### 4. Create the feasibility envelope
 

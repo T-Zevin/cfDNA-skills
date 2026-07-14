@@ -46,6 +46,25 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(any(record["id"] == "cristiano-2019-delfi" for record in json.loads(result.stdout)))
 
+    def test_literature_query(self) -> None:
+        result = run(
+            "skills/_shared/scripts/query_atlas.py",
+            "literature",
+            "--topic",
+            "nucleosome",
+            "--role",
+            "landmark",
+            "--format",
+            "json",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        records = json.loads(result.stdout)
+        self.assertTrue(any(record["pmid"] == "26771485" for record in records))
+
+    def test_literature_outputs_are_current(self) -> None:
+        result = run("scripts/build_literature_outputs.py", "--check")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
 
 class InspectionTests(unittest.TestCase):
     def test_confounded_manifest_is_rejected(self) -> None:

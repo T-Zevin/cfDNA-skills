@@ -1,0 +1,52 @@
+name: Suggest a literature record
+description: Propose a high-value cfDNA paper, preprint, benchmark, guideline, or resource for the Literature Atlas.
+title: "[Literature]: "
+labels:
+  - literature
+body:
+  - type: input
+    id: identifier
+    attributes:
+      label: DOI, PMID, or preprint identifier
+      placeholder: 10.xxxx/xxxxx or PMID
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Proposed role
+      options:
+        - Landmark
+        - Method
+        - Independent validation
+        - Benchmark
+        - Resource
+        - Guideline
+        - Review
+        - Emerging
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Primary cfDNA topic
+      placeholder: Fragmentomics, methylation, MRD, prenatal testing, transplantation...
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Why this belongs in the Atlas
+      description: Explain the paper's practical influence or reuse value in one to three sentences.
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Official code or resource URL
+      description: Optional.
+  - type: input
+    id: data
+    attributes:
+      label: Official dataset or accession URL
+      description: Optional.

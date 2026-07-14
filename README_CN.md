@@ -6,18 +6,19 @@
   <a href="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml"><img src="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-0B7285.svg" alt="Apache-2.0 License"></a>
   <img src="https://img.shields.io/badge/AI%20Skills-3-6F42C1.svg" alt="Three AI Skills">
-  <img src="https://img.shields.io/badge/Evidence%20Atlas-Versioned-167D8D.svg" alt="Versioned Evidence Atlas">
+  <a href="literature/README.md"><img src="https://img.shields.io/badge/Literature%20Atlas-76%20reviewed-167D8D.svg" alt="76 reviewed literature records"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Pull requests welcome"></a>
 </p>
 
 <p align="center">
-  <strong>专为 cfDNA 研究打造的循证 AI Skill 套件。</strong><br>
+  <strong>面向 cfDNA 研究的 AI Skills 与精选证据图谱。</strong><br>
   在一套可扩展系统中完成研究设计、论文方法重建和数据可分析性评估。
 </p>
 
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="#三大-skill">Skills</a> ·
+  <a href="#文献图谱">文献图谱</a> ·
   <a href="#evidence-atlas">Evidence Atlas</a> ·
   <a href="#成果示例">成果示例</a> ·
   <a href="CONTRIBUTING.md">参与共建</a>
@@ -94,6 +95,18 @@ bash scripts/install-codex-skills.sh --check
 
 将 `skills/_shared` 和全部 `skills/cfdna-*` 目录保持同级安装。三个 Skill 将共享同一套证据政策、术语、Atlas、结构化 Schema 和确定性工具。
 
+## 仓库结构
+
+| 目录 | 用途 |
+|---|---|
+| [`skills/`](skills) | 三大 Skill，以及共享证据、Schema 与工具 |
+| [`literature/`](literature) | Markdown、Excel、TSV、BibTeX 与机器可读文献索引 |
+| [`examples/`](examples) | 三类招牌成果的可直接查看示例 |
+| [`evals/`](evals) | 三大 Skill 的行为评测用例 |
+| [`docs/`](docs) | 设计原则、Atlas 字段与路线图 |
+| [`scripts/`](scripts) | 安装、校验与导出脚本 |
+| [`tests/`](tests) | 确定性测试与测试数据 |
+
 ## 三类招牌成果
 
 ### cfDNA Research Passport
@@ -108,12 +121,27 @@ bash scripts/install-codex-skills.sh --check
 
 一份面向具体分析的数据就绪记录，包含文件与元数据发现、兼容性判断、队列结构、技术要求和放行条件。
 
+## 文献图谱
+
+[cfDNA Literature Atlas](literature/README.md) 把领域核心文献变成可直接复用的知识层：首版收录 **1997–2025 年的 76 篇已审核文献**，覆盖奠基研究、方法、独立验证、基准评测、资源、指南和综述。
+
+| 使用方式 | 打开 |
+|---|---|
+| GitHub 阅读地图 | [Markdown 索引](literature/cfdna-literature-index.md) |
+| 可筛选研究表格 | [Excel 工作簿](literature/cfdna-literature-index.xlsx) |
+| R/Python/数据库导入 | [TSV 索引](literature/cfdna-literature-index.tsv) |
+| 文献管理器导入 | [BibTeX](literature/references.bib) |
+| Agent 知识源 | [JSONL 注册表](skills/_shared/atlas/literature.jsonl) |
+
+每条记录均连接论文的角色、主题、应用、检测技术、DOI、PubMed，并在可用时提供官方代码与数据入口。
+
 ## Evidence Atlas
 
 共享的 [`Evidence Atlas`](skills/_shared/atlas) 是 cfDNA Skills 的知识底座，包含：
 
 - 方法记录：信号类型、输入、输出、实现、许可、运行要求与质量要点；
 - 数据集记录：队列、检测类型、登录号、获取方式、复用场景和原始链接；
+- 文献记录：连接奠基证据、方法、验证、基准评测、资源、代码与数据；
 - 兼容性规则：把研究问题与所需数据、元数据和技术条件连接起来；
 - 结构化 Schema、证据等级和统一决策术语。
 
@@ -122,10 +150,11 @@ bash scripts/install-codex-skills.sh --check
 ```bash
 python skills/_shared/scripts/query_atlas.py methods --text fragment --input-format bam
 python skills/_shared/scripts/query_atlas.py datasets --disease cancer
+python skills/_shared/scripts/query_atlas.py literature --topic methylation --role method
 python skills/_shared/scripts/validate_atlas.py
 ```
 
-新增方法、数据集或兼容性规则时，可参考 [Atlas 字段与审核指南](docs/atlas-schema.md)。
+新增文献、方法、数据集或兼容性规则时，可参考 [Atlas 字段与审核指南](docs/atlas-schema.md)。
 
 ## 可运行工具
 
@@ -155,7 +184,7 @@ python skills/_shared/scripts/render_artifact.py input.json output.html
 
 你可以在此基础上：
 
-- 向 Evidence Atlas 增加新的方法和公共数据集；
+- 向 Evidence Atlas 增加高价值文献、方法和公共数据集；
 - 制作特定癌种、检测技术或工作流的衍生 Skill；
 - 贡献公开评测案例和不同实现之间的一致性比较；
 - 将结构化成果接入 Nextflow、Snakemake、WDL、报告系统或网页应用；

@@ -112,12 +112,20 @@ def main() -> int:
     )
     if atlas.returncode:
         errors.append(atlas.stderr.strip() or atlas.stdout.strip())
+    literature_outputs = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build_literature_outputs.py"), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if literature_outputs.returncode:
+        errors.append(literature_outputs.stderr.strip() or literature_outputs.stdout.strip())
     if errors:
         print("Repository validation failed:", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print(f"Repository valid: {len(SKILLS)} skills, JSON/JSONL, local links, and Evidence Atlas checked.")
+    print(f"Repository valid: {len(SKILLS)} skills, JSON/JSONL, local links, Evidence Atlas, and literature exports checked.")
     return 0
 
 
