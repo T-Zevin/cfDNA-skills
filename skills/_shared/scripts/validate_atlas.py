@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -110,8 +110,8 @@ def validate_registry(filename: str, rules: dict[str, Any]) -> list[str]:
         verified_on = record.get("verified_on")
         try:
             verified_date = date.fromisoformat(verified_on)
-            if verified_date > date.today():
-                errors.append(f"{label}: verified_on cannot be in the future")
+            if verified_date > date.today() + timedelta(days=1):
+                errors.append(f"{label}: verified_on cannot be more than one day in the future")
         except (TypeError, ValueError):
             errors.append(f"{label}: verified_on must be YYYY-MM-DD")
 
