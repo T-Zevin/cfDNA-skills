@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Reproduce"
+  short_description: "Turn cfDNA papers into auditable reproduction passports"
+  default_prompt: "Use $cfdna-reproduce to turn this cfDNA paper into a reproducibility passport."

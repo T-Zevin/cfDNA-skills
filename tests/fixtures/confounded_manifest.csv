@@ -1,0 +1,5 @@
+sample_id,participant_id,group,split,batch,age,sex,read_length,layout,genome_build,library_protocol,collection_tube,processing_time
+HCC01,P01,HCC,train,B1,66,M,150,paired,GRCh38,PCR-free,Streck,4h
+HCC02,P02,HCC,test,B1,59,F,150,paired,GRCh38,PCR-free,Streck,4h
+CTL01,P03,Healthy,train,B2,42,F,150,paired,GRCh38,PCR-free,EDTA,8h
+CTL02,P01,Healthy,test,B2,40,M,150,paired,GRCh38,PCR-free,EDTA,8h

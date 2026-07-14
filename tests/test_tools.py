@@ -1,0 +1,123 @@
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PYTHON = sys.executable
+
+
+def run(*parts: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run([PYTHON, *parts], cwd=ROOT, capture_output=True, text=True, check=False)
+
+
+class AtlasTests(unittest.TestCase):
+    def test_atlas_validates(self) -> None:
+        result = run("skills/_shared/scripts/validate_atlas.py")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_method_query(self) -> None:
+        result = run(
+            "skills/_shared/scripts/query_atlas.py",
+            "methods",
+            "--text",
+            "fragment",
+            "--format",
+            "json",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        records = json.loads(result.stdout)
+        self.assertTrue(any(record["id"] == "finaletoolkit" for record in records))
+
+    def test_dataset_assay_shortcut(self) -> None:
+        result = run(
+            "skills/_shared/scripts/query_atlas.py",
+            "datasets",
+            "--assay",
+            "low-pass-wgs",
+            "--format",
+            "json",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(any(record["id"] == "cristiano-2019-delfi" for record in json.loads(result.stdout)))
+
+
+class InspectionTests(unittest.TestCase):
+    def test_confounded_manifest_is_rejected(self) -> None:
+        result = run(
+            "skills/cfdna-inspect/scripts/audit_manifest.py",
+            "tests/fixtures/confounded_manifest.csv",
+            "--format",
+            "json",
+        )
+        self.assertEqual(result.returncode, 1)
+        report = json.loads(result.stdout)
+        codes = {item["code"] for item in report["issues"]}
+        self.assertIn("perfect_batch_outcome_confounding", codes)
+        self.assertIn("participant_split_leakage", codes)
+
+    def test_balanced_manifest_is_ready(self) -> None:
+        result = run(
+            "skills/cfdna-inspect/scripts/audit_manifest.py",
+            "tests/fixtures/ready_manifest.csv",
+            "--format",
+            "json",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["decision"], "READY")
+
+    def test_saved_header_is_inspected(self) -> None:
+        result = run(
+            "skills/cfdna-inspect/scripts/inspect_alignment.py",
+            "tests/fixtures/example_header.sam",
+            "--header-file",
+            "--format",
+            "json",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["header"]["sort_order"], "coordinate")
+        self.assertEqual(report["header"]["sample_names"], ["sample01"])
+
+
+class ReproductionTests(unittest.TestCase):
+    def test_inventory_detects_environment_and_license(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "analysis.py").write_text("print('ok')\n", encoding="utf-8")
+            (root / "requirements.txt").write_text("numpy==2.0.0\n", encoding="utf-8")
+            (root / "LICENSE").write_text("test license\n", encoding="utf-8")
+            result = run(
+                "skills/cfdna-reproduce/scripts/inventory_repository.py",
+                str(root),
+                "--format",
+                "json",
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertIn("requirements.txt", report["summary"]["environment_files"])
+        self.assertIn("LICENSE", report["summary"]["license_files"])
+
+
+class RenderingTests(unittest.TestCase):
+    def test_render_artifact(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "passport.html"
+            result = run(
+                "skills/_shared/scripts/render_artifact.py",
+                "examples/inputs/research-hcc.json",
+                str(destination),
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            output = destination.read_text(encoding="utf-8")
+            self.assertIn("cfDNA SKILLS", output)
+            self.assertIn("50 HCC cases", output)
+
+
+if __name__ == "__main__":
+    unittest.main()

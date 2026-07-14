@@ -1,0 +1,48 @@
+{
+  "artifact_type": "reproducibility_passport",
+  "title": "WPS + end-motif paper reconstruction",
+  "subtitle": "Illustrative paper-to-protocol reproducibility assessment",
+  "decision": "PARTIAL — feature-level reproduction is possible after unresolved definitions are fixed",
+  "summary": "The paper-level concepts can be reconstructed, but numerical equivalence requires the exact WPS window, fragment-length filter, smoothing and normalization, end orientation, reference build, blacklists, and original software revision. A modern toolkit is a candidate implementation, not proof of equivalence.",
+  "badges": [
+    {"label": "Conceptual", "value": "Reproducible", "tone": "positive"},
+    {"label": "Feature-level", "value": "Conditional", "tone": "warning"},
+    {"label": "Figure-level", "value": "Unverified", "tone": "negative"},
+    {"label": "Environment", "value": "Not locked", "tone": "warning"}
+  ],
+  "sections": [
+    {
+      "heading": "Artifact inventory",
+      "rows": [
+        {"artifact": "Primary paper", "status": "Available", "role": "Concept and reported methods"},
+        {"artifact": "Supplementary methods", "status": "Required", "role": "Filters, parameters, sample mapping"},
+        {"artifact": "Original code revision", "status": "Unknown", "role": "Implementation behavior"},
+        {"artifact": "Reference tracks and blacklists", "status": "Unknown", "role": "Coordinate and filtering equivalence"},
+        {"artifact": "Intermediate feature tables", "status": "Unavailable", "role": "Numerical checkpoint"}
+      ]
+    },
+    {
+      "heading": "Implementation-equivalence matrix",
+      "rows": [
+        {"component": "Fragment construction", "reported": "Paired fragments", "candidate": "BAM-derived fragments", "equivalence": "Conditional on filters"},
+        {"component": "WPS definition", "reported": "Spanning minus ending fragments", "candidate": "Toolkit implementation", "equivalence": "Requires exact window and length range"},
+        {"component": "Smoothing", "reported": "Must extract exact kernel", "candidate": "Configurable", "equivalence": "Not established"},
+        {"component": "End motif orientation", "reported": "Must extract strand convention", "candidate": "Configurable", "equivalence": "Not established"},
+        {"component": "Reference assets", "reported": "Build-specific", "candidate": "User supplied", "equivalence": "Not established"}
+      ]
+    },
+    {
+      "heading": "Minimum reproduction",
+      "text": "Freeze one accessible sample, the reference build, fragment filter, WPS window, aggregation loci, smoothing, normalization, motif k, strand convention, and software revision. Compare fragment counts, one unsmoothed WPS interval, one aggregated profile, and motif frequencies before attempting the published figure."
+    },
+    {
+      "heading": "Acceptance criteria",
+      "rows": [
+        {"level": "Structural", "criterion": "Identical sample and coordinate universe", "status": "Pending"},
+        {"level": "Feature", "criterion": "Intermediate feature agreement within predeclared tolerance", "status": "Pending"},
+        {"level": "Figure", "criterion": "Same trend plus documented numerical discrepancy", "status": "Pending"},
+        {"level": "Claim", "criterion": "No stronger conclusion than the accessible cohort supports", "status": "Required"}
+      ]
+    }
+  ]
+}

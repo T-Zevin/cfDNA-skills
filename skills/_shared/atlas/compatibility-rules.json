@@ -1,0 +1,74 @@
+[
+  {
+    "id": "participant-split-independence",
+    "analyses": ["all predictive analyses"],
+    "requires": ["participant_id", "data_split"],
+    "condition": "all samples from one participant remain in one partition",
+    "if_missing": "conditional",
+    "if_violated": "unsupported",
+    "risk": "participant-level leakage"
+  },
+  {
+    "id": "outcome-batch-identifiability",
+    "analyses": ["group comparison", "machine learning", "biomarker discovery"],
+    "requires": ["outcome", "technical_batch"],
+    "condition": "outcome groups overlap within technical batches",
+    "if_missing": "conditional",
+    "if_violated": "unsupported",
+    "risk": "outcome and batch effects may be non-identifiable"
+  },
+  {
+    "id": "paired-fragment-boundaries",
+    "analyses": ["fragment length", "regional fragmentation", "WPS", "nucleosome profile", "end motif"],
+    "requires": ["paired-end alignment", "trustworthy fragment reconstruction", "duplicate policy"],
+    "condition": "physical or defensibly reconstructed fragment boundaries are available",
+    "if_missing": "conditional",
+    "if_violated": "not-ready",
+    "risk": "read ends may not represent molecule ends"
+  },
+  {
+    "id": "end-observability",
+    "analyses": ["end motif", "cleavage profile"],
+    "requires": ["library protocol", "end orientation convention", "reference sequence"],
+    "condition": "library and preprocessing preserve the observable end definition",
+    "if_missing": "conditional",
+    "if_violated": "unsupported",
+    "risk": "library chemistry or trimming can change apparent end composition"
+  },
+  {
+    "id": "wps-definition",
+    "analyses": ["WPS"],
+    "requires": ["window size", "fragment-length filter", "smoothing", "normalization", "depth assessment"],
+    "condition": "the target definition and aggregation scale are explicit",
+    "if_missing": "conditional",
+    "if_violated": "exploratory",
+    "risk": "WPS implementations and depth requirements are not interchangeable"
+  },
+  {
+    "id": "cnv-reference-resources",
+    "analyses": ["CNV", "tumor fraction"],
+    "requires": ["reference build", "GC resources", "mappability resources", "reference normals or panel", "ploidy assumptions"],
+    "condition": "resources match alignment coordinates and the lower-signal range is acknowledged",
+    "if_missing": "conditional",
+    "if_violated": "not-ready",
+    "risk": "biased segmentation or unstable tumor-fraction estimate"
+  },
+  {
+    "id": "mrd-error-model",
+    "analyses": ["mutation", "MRD"],
+    "requires": ["target design", "UMI or duplex metadata", "background error model", "matched leukocytes or CHIP control", "limit of detection"],
+    "condition": "analytical detection limits and participant-level calling rules are defined",
+    "if_missing": "conditional",
+    "if_violated": "unsupported",
+    "risk": "technical errors or clonal hematopoiesis may be misclassified as tumor signal"
+  },
+  {
+    "id": "methylation-assay-identity",
+    "analyses": ["methylation", "methylation tissue of origin"],
+    "requires": ["assay chemistry", "conversion or enrichment QC", "CpG or region coverage", "reference atlas"],
+    "condition": "the analysis matches bisulfite, enzymatic, affinity, targeted, or native-read observability",
+    "if_missing": "conditional",
+    "if_violated": "not-ready",
+    "risk": "different methylation assays do not measure equivalent quantities"
+  }
+]

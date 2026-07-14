@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cfDNA Research Passport",
+  "type": "object",
+  "required": ["artifact_type", "title", "decision", "sections"],
+  "properties": {
+    "artifact_type": {"const": "research_passport"},
+    "title": {"type": "string", "minLength": 1},
+    "subtitle": {"type": "string"},
+    "decision": {"type": "string"},
+    "summary": {"type": "string"},
+    "badges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "value"],
+        "properties": {
+          "label": {"type": "string"},
+          "value": {"type": "string"},
+          "tone": {"enum": ["positive", "warning", "negative", "info", "neutral"]}
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["heading"],
+        "properties": {
+          "heading": {"type": "string"},
+          "text": {"type": "string"},
+          "rows": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

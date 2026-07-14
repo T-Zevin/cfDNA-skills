@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Inspect"
+  short_description: "Audit cfDNA files, metadata, and analysis readiness"
+  default_prompt: "Use $cfdna-inspect to audit these cfDNA files and issue a data readiness certificate."

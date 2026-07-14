@@ -1,0 +1,48 @@
+{
+  "artifact_type": "research_passport",
+  "title": "50 HCC cases + 50 healthy controls · 5× WGS",
+  "subtitle": "Illustrative feasibility envelope for a fragmentomics discovery study",
+  "decision": "CONDITIONAL — suitable for exploratory discovery, not a screening claim",
+  "summary": "Paired-end low-pass WGS can support several fragment-level analyses if molecule boundaries, library protocol, batch overlap, and participant-independent validation are confirmed. With 100 selected participants, the defensible endpoint is exploratory discrimination and technical comparison rather than population screening utility.",
+  "badges": [
+    {"label": "Cohort", "value": "50 HCC / 50 healthy", "tone": "info"},
+    {"label": "Assay", "value": "5× paired-end WGS", "tone": "positive"},
+    {"label": "Intended role", "value": "Discovery", "tone": "warning"},
+    {"label": "External validation", "value": "Not provided", "tone": "negative"}
+  ],
+  "sections": [
+    {
+      "heading": "Evidence ledger",
+      "rows": [
+        {"item": "50 HCC + 50 healthy", "status": "Verified from prompt", "impact": "Selected case-control design"},
+        {"item": "5× WGS", "status": "Verified from prompt", "impact": "Supports low-pass genome-wide features"},
+        {"item": "Paired-end layout", "status": "Assumed", "impact": "Must be confirmed before fragment-boundary analyses"},
+        {"item": "Library, tube, batch, stage", "status": "Unknown", "impact": "May change feasibility and bias assessment"}
+      ]
+    },
+    {
+      "heading": "Analysis feasibility envelope",
+      "rows": [
+        {"analysis": "Fragment length distributions", "decision": "Supported if paired-end", "role": "Core descriptive feature", "dominant risk": "Library and size-selection effects"},
+        {"analysis": "Regional fragmentation / DELFI-like features", "decision": "Conditional", "role": "Exploratory model input", "dominant risk": "Batch/cohort confounding and non-equivalent preprocessing"},
+        {"analysis": "End motifs", "decision": "Conditional", "role": "Exploratory orthogonal signal", "dominant risk": "End observability depends on chemistry and trimming"},
+        {"analysis": "WPS / nucleosome aggregation", "decision": "Exploratory", "role": "Aggregated biological analysis", "dominant risk": "Depth and implementation sensitivity"},
+        {"analysis": "CNV / tumor fraction", "decision": "Conditional", "role": "Comparator or covariate", "dominant risk": "Low-signal instability and reference resources"},
+        {"analysis": "Single-nucleotide MRD", "decision": "Unsupported", "role": "Exclude", "dominant risk": "5× untargeted WGS lacks an MRD error model"}
+      ]
+    },
+    {
+      "heading": "Minimum defensible design",
+      "text": "Lock a participant-level split before feature selection; balance outcome groups within collection, extraction, library, and sequencing batches; report stage and non-malignant liver disease controls; fit all learned preprocessing inside training data; reserve independent samples for confirmation. Use repeated cross-validation only for internal uncertainty, not as external validation."
+    },
+    {
+      "heading": "Next evidence required",
+      "rows": [
+        {"priority": "Blocker", "request": "Read layout, library protocol, trimming and duplicate policy", "reason": "Establish physical fragment and end observability"},
+        {"priority": "Blocker", "request": "Sample-to-batch manifest", "reason": "Test whether biological groups overlap within technical batches"},
+        {"priority": "High", "request": "Disease stage and clinically relevant liver-disease controls", "reason": "Define the intended claim and spectrum"},
+        {"priority": "High", "request": "Independent validation source", "reason": "Prevent discovery performance from becoming the final claim"}
+      ]
+    }
+  ]
+}

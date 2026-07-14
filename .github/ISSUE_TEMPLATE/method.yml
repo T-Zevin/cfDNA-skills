@@ -1,0 +1,41 @@
+name: Propose a cfDNA method
+description: Add or correct a method in the Evidence Atlas
+title: "[Method]: "
+labels: ["atlas", "method"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Method name
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Primary paper URL or DOI
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Official code or documentation URL
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Required assay, files, metadata, and reference assets
+    validations:
+      required: true
+  - type: textarea
+    id: equivalence
+    attributes:
+      label: Known implementations and equivalence concerns
+  - type: textarea
+    id: risks
+    attributes:
+      label: Known failure modes, bias, and limitations
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Software license or reuse terms

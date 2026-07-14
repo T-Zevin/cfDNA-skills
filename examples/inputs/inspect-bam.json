@@ -1,0 +1,38 @@
+{
+  "artifact_type": "readiness_certificate",
+  "title": "Example BAM readiness review",
+  "subtitle": "Header- and manifest-level certificate before fragmentomics execution",
+  "decision": "CONDITIONAL — alignment is readable, but provenance and molecule-end assumptions remain open",
+  "summary": "Coordinate sorting, sequence dictionary, paired layout, and sample identity are necessary but not sufficient. Library protocol, trimming, duplicate handling, reference-build identity, and sample-to-batch metadata must be confirmed before DELFI-like, WPS, or end-motif analyses.",
+  "badges": [
+    {"label": "Container", "value": "Readable", "tone": "positive"},
+    {"label": "Sort order", "value": "Coordinate", "tone": "positive"},
+    {"label": "Reference", "value": "Inferred only", "tone": "warning"},
+    {"label": "End observability", "value": "Unknown", "tone": "negative"}
+  ],
+  "sections": [
+    {
+      "heading": "Observed evidence",
+      "rows": [
+        {"check": "samtools quickcheck", "result": "Pass", "evidence": "Container-level integrity only"},
+        {"check": "Header sort order", "result": "coordinate", "evidence": "@HD SO tag"},
+        {"check": "Sequence dictionary", "result": "Present", "evidence": "@SQ records"},
+        {"check": "Read group sample tag", "result": "Present", "evidence": "@RG SM tag"}
+      ]
+    },
+    {
+      "heading": "Analysis compatibility",
+      "rows": [
+        {"analysis": "Fragment lengths", "decision": "Conditional", "missing": "Pairing metrics, duplicate and supplementary alignment policy"},
+        {"analysis": "Regional fragmentation", "decision": "Conditional", "missing": "Depth, GC resources, bins, batch manifest"},
+        {"analysis": "WPS", "decision": "Conditional", "missing": "Depth assessment and exact feature definition"},
+        {"analysis": "End motifs", "decision": "Not ready", "missing": "Library chemistry, trimming, end orientation and reference sequence"},
+        {"analysis": "MRD mutation calling", "decision": "Unsupported from BAM alone", "missing": "Target design, error model, UMI/duplex and CHIP controls"}
+      ]
+    },
+    {
+      "heading": "Release conditions",
+      "text": "Release fragmentomics only after pairing and insert-size QC, duplicate policy, reference build, library and trimming history, sample manifest, and batch overlap are verified. Reissue this certificate whenever alignment or metadata provenance changes."
+    }
+  ]
+}

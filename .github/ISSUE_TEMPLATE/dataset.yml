@@ -1,0 +1,46 @@
+name: Propose a cfDNA dataset
+description: Add or correct a dataset in the Evidence Atlas
+title: "[Dataset]: "
+labels: ["atlas", "dataset"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Dataset or study title
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Primary paper URL or DOI
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Official repository and accession
+    validations:
+      required: true
+  - type: textarea
+    id: cohort
+    attributes:
+      label: Cohort, biofluid, assay, and data types
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access class
+      options:
+        - Open
+        - Controlled
+        - Mixed
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Reuse constraints, heterogeneity, and known limitations
+    validations:
+      required: true
