@@ -1,35 +1,63 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="cfDNA Skills" width="100%">
+  <img src="assets/hero-gpt.png" alt="cfDNA Skills — Research, Reproduce, Inspect" width="100%">
 </p>
 
 <p align="center">
-  <strong>把 cfDNA 文献、方法、数据与研究判断，变成可审计的 AI Skill。</strong><br>
-  <a href="README_EN.md">English</a> · <a href="docs/design-principles.md">设计原则</a> · <a href="CONTRIBUTING.md">参与共建</a>
+  <a href="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml"><img src="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-0B7285.svg" alt="Apache-2.0 License"></a>
+  <img src="https://img.shields.io/badge/AI%20Skills-3-6F42C1.svg" alt="Three AI Skills">
+  <img src="https://img.shields.io/badge/Evidence%20Atlas-Versioned-167D8D.svg" alt="Versioned Evidence Atlas">
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Pull requests welcome"></a>
 </p>
 
-> **当前版本：0.1.0-alpha。** 首发版用于公开试用和共建，不替代原始论文、软件文档、统计审查或临床判断。
+<p align="center">
+  <strong>An evidence-grounded AI skill suite built for cell-free DNA research.</strong><br>
+  Design stronger studies, reconstruct published methods, and establish data readiness from one extensible system.
+</p>
 
-## 它不只是“cfDNA 工具列表”
+<p align="center">
+  <a href="README_CN.md">中文</a> ·
+  <a href="#the-three-skills">Skills</a> ·
+  <a href="#evidence-atlas">Evidence Atlas</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-cfDNA Skills 的目标不是让 AI 罗列几十种方法，而是回答三个更难、也更有价值的问题：
+---
 
-1. **这项研究在现有样本、数据和预算下，哪些结论真正成立？**
-2. **一篇论文的方法能否被等价复现，缺失的定义和工件是什么？**
-3. **手里的 BAM、CRAM、FASTQ 或样本表，究竟能不能支持目标分析？**
+## The three skills
 
-所有输出都区分 **Verified / Inferred / Assumed / Unknown**，并把分析判定为 **Supported / Conditional / Exploratory / Unsupported**。未知信息不会被 AI 自动补齐。
+| | Skill | What it does | Signature output |
+|---|---|---|---|
+| 🧭 | [`cfdna-research`](skills/cfdna-research/SKILL.md) | Designs cfDNA studies, prioritizes compatible methods, discovers reusable datasets, and builds validation strategies | **cfDNA Research Passport** |
+| 🔁 | [`cfdna-reproduce`](skills/cfdna-reproduce/SKILL.md) | Reconstructs computational and experimental methods from papers, supplements, data records, and code repositories | **Reproducibility Passport** |
+| 🔍 | [`cfdna-inspect`](skills/cfdna-inspect/SKILL.md) | Inspects manifests, FASTQ/BAM/CRAM metadata, batch structure, file provenance, and analysis compatibility | **Data Readiness Certificate** |
 
-## 三大 Skill
+Together they create a continuous research loop:
 
-| Skill | 解决的问题 | 招牌成果 |
-|---|---|---|
-| [`cfdna-research`](skills/cfdna-research/SKILL.md) | 研究设计、方法优先级、公共数据复用、预算与验证路线、风险审查 | **cfDNA Research Passport** |
-| [`cfdna-reproduce`](skills/cfdna-reproduce/SKILL.md) | 从论文、补充材料和代码仓库重建可执行协议，判断实现等价性 | **Reproducibility Passport** |
-| [`cfdna-inspect`](skills/cfdna-inspect/SKILL.md) | 样本表、BAM/CRAM/FASTQ 的可分析性、元数据缺口、泄漏与混杂 | **Data Readiness Certificate** |
+```mermaid
+flowchart LR
+    Q[Research question] --> R[cfDNA Research]
+    P[Paper or protocol] --> X[cfDNA Reproduce]
+    D[Data and metadata] --> I[cfDNA Inspect]
+    A[(Evidence Atlas)] --> R
+    A --> X
+    A --> I
+    X --> R
+    I --> R
+    R --> O[Decision-ready study plan]
+```
 
-三者共享一套可版本化的 **Evidence Atlas**：方法索引、数据集索引、兼容性规则、证据政策和统一术语。首批条目只是经过人工核对的种子集合，不宣称“收录全部”。
+## Why cfDNA Skills
 
-## 30 秒开始
+- **Domain-native reasoning** — fragmentomics, nucleosome footprints, end motifs, methylation, CNV, tumor fraction, mutation, MRD, tissue of origin, early detection, monitoring, prenatal, and transplant applications.
+- **Decision-ready artifacts** — every task becomes a structured Passport or Certificate that can be reviewed, shared, versioned, and rendered.
+- **Evidence provenance** — recommendations connect to original papers, official repositories, software versions, access conditions, and verification dates.
+- **Compatibility intelligence** — method selection is matched to assay design, file type, fragment observability, reference resources, cohort structure, and intended use.
+- **Deterministic companion tools** — repeatable checks for manifests, alignment headers, repositories, schemas, and Atlas records complement agent reasoning.
+- **Built for extension** — laboratories and developers can add disease-specific knowledge, datasets, quality rules, workflow adapters, and new cfDNA skills.
+
+## Quick start
 
 ### Codex
 
@@ -39,88 +67,123 @@ cd cfDNA-skills
 bash scripts/install-codex-skills.sh
 ```
 
-重新打开 Codex 后，可以直接使用：
+Then call a skill directly:
 
 ```text
-用 $cfdna-research 为“50例肝癌、50例健康、5× paired-end WGS”生成 Research Passport。
+Use $cfdna-research to create a Research Passport for 50 liver-cancer cases,
+50 healthy controls, and 5× paired-end WGS.
 ```
 
 ```text
-用 $cfdna-reproduce 重建这篇论文的 WPS 与末端基序分析，区分原文定义、代码实现和推断步骤。
+Use $cfdna-reproduce to reconstruct the paper's WPS and end-motif analyses,
+including definitions, dependencies, intermediate outputs, and acceptance tests.
 ```
 
 ```text
-用 $cfdna-inspect 审查这个 BAM 和 sample_manifest.csv，输出 Data Readiness Certificate。
+Use $cfdna-inspect to inspect this BAM and sample_manifest.csv and issue a
+Data Readiness Certificate for DELFI-like fragmentation analysis.
 ```
 
-检查本地安装是否与仓库一致：
+Check that the installed skills match the repository:
 
 ```bash
 bash scripts/install-codex-skills.sh --check
 ```
 
-### Claude Code 与其他支持 `SKILL.md` 的 Agent
+### Other skill-enabled agents
 
-将 `skills/cfdna-*` 与 `skills/_shared` 一起复制到对应的 skills 目录；必须保留这四个目录的同级关系。不同 Agent 对 Skill 元数据和工具权限的支持程度不同，首次使用时应先运行仓库校验，并明确允许它读取论文、代码或本地数据。
+Install `skills/_shared` and all `skills/cfdna-*` directories as siblings in the agent's skill directory. The shared structure gives every skill access to the same evidence policy, terminology, Atlas, schemas, and deterministic tools.
 
-## 可运行的确定性工具
+## Signature outputs
 
-AI 负责综合判断，脚本负责可重复检查：
+### cfDNA Research Passport
 
-```bash
-# 检索方法与数据集
-python skills/_shared/scripts/query_atlas.py methods --text fragment --input-format bam
-python skills/_shared/scripts/query_atlas.py datasets --disease cancer
+A compact study dossier containing the research objective, available evidence, feasibility envelope, method priorities, dataset candidates, validation architecture, risk controls, and next actions.
 
-# 审查样本表中的重复、批次混杂、参与者泄漏与元数据缺口
-python skills/cfdna-inspect/scripts/audit_manifest.py sample_manifest.csv
+### Reproducibility Passport
 
-# 检查 BAM/CRAM；需要 samtools
-python skills/cfdna-inspect/scripts/inspect_alignment.py sample.bam
+A paper-to-protocol reconstruction containing the artifact inventory, dependency chain, parameter map, implementation-equivalence matrix, minimum reproduction, full reproduction, and acceptance criteria.
 
-# 为论文代码仓库生成文件、环境、许可和 SHA-256 清单
-python skills/cfdna-reproduce/scripts/inventory_repository.py paper-code --format markdown
-```
+### Data Readiness Certificate
 
-三种成果都采用结构化 JSON 合同，并可渲染为独立 HTML。可直接查看仓库内的示例：
-
-- [Research Passport 示例](examples/outputs/research-passport.html)
-- [Reproducibility Passport 示例](examples/outputs/reproducibility-passport.html)
-- [Data Readiness Certificate 示例](examples/outputs/data-readiness-certificate.html)
+An analysis-specific readiness record containing file and metadata findings, compatibility decisions, cohort structure, technical requirements, and release conditions.
 
 ## Evidence Atlas
 
-Atlas 位于 [`skills/_shared/atlas`](skills/_shared/atlas)，条目保留原始论文、官方代码或数据仓库链接，并记录核对日期、许可、输入要求和主要风险。字段约定与新增流程见 [Atlas schema](docs/atlas-schema.md)。
+The shared [`Evidence Atlas`](skills/_shared/atlas) is the knowledge backbone of cfDNA Skills. It currently includes:
+
+- method records with signal families, inputs, outputs, implementations, licenses, requirements, and quality considerations;
+- dataset records with cohorts, assays, accessions, access conditions, reuse scenarios, and source links;
+- compatibility rules that connect scientific questions to required data and metadata;
+- structured schemas and controlled decision terminology.
+
+Search it locally:
 
 ```bash
+python skills/_shared/scripts/query_atlas.py methods --text fragment --input-format bam
+python skills/_shared/scripts/query_atlas.py datasets --disease cancer
 python skills/_shared/scripts/validate_atlas.py
 ```
 
-欢迎贡献新的方法、队列、公共数据集和兼容性规则。新增条目必须可追溯到一手来源；搜索摘要和二手博客不能作为唯一依据。
+See the [Atlas schema and review guide](docs/atlas-schema.md) to add a method, dataset, or compatibility rule.
 
-## 设计边界
+## Deterministic tools
 
-- 不把“能运行”写成“科学上可用”。
-- 不把病例-对照区分能力写成筛查或临床效用。
-- 不静默猜测参考基因组、建库方式、片段边界、软件版本或参数。
-- 不复制第三方代码或受限数据；只记录来源与原始许可。
-- 不为患者提供个体诊断或治疗建议。
+```bash
+# Audit duplicate IDs, participant splits, batch structure, balance, and metadata
+python skills/cfdna-inspect/scripts/audit_manifest.py sample_manifest.csv
 
-完整原则见 [docs/design-principles.md](docs/design-principles.md)，路线图见 [docs/roadmap.md](docs/roadmap.md)。
+# Inspect BAM/CRAM integrity and alignment metadata with samtools
+python skills/cfdna-inspect/scripts/inspect_alignment.py sample.bam
 
-## 二创与共建
+# Inventory paper-code artifacts, environments, licenses, and SHA-256 checksums
+python skills/cfdna-reproduce/scripts/inventory_repository.py paper-code --format markdown
 
-我们鼓励实验室、平台和开发者：
+# Render a structured Passport or Certificate as standalone HTML
+python skills/_shared/scripts/render_artifact.py input.json output.html
+```
 
-- Fork 后加入自己的 cfDNA 方法、队列和质控规则；
-- 为特定疾病、测序方案或分析平台制作衍生 Skill；
-- 提交失败案例、复现差异和跨工具一致性测试；
-- 在保留来源和许可的前提下，把 Passport 接入网页、报告或工作流。
+## Examples
 
-参见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+| Artifact | Scenario | View |
+|---|---|---|
+| Research Passport | 50 HCC cases, 50 healthy controls, 5× WGS | [HTML](examples/outputs/research-passport.html) · [JSON](examples/inputs/research-hcc.json) |
+| Reproducibility Passport | WPS and end-motif reconstruction | [HTML](examples/outputs/reproducibility-passport.html) · [JSON](examples/inputs/reproduce-wps.json) |
+| Data Readiness Certificate | BAM readiness for fragmentomics | [HTML](examples/outputs/data-readiness-certificate.html) · [JSON](examples/inputs/inspect-bam.json) |
 
-## 引用、作者与许可
+## Build on it
 
-项目发起人：**T-Zevin**。引用信息见 [CITATION.cff](CITATION.cff)。
+cfDNA Skills is designed for community extension. You can:
 
-本仓库原创内容采用 [Apache License 2.0](LICENSE)。Atlas 中索引的第三方软件、论文和数据仍遵循其各自许可与数据使用条款；使用任何方法时，也应引用其原始论文和实现。
+- add a new method or public dataset to the Evidence Atlas;
+- build a cancer-, assay-, or workflow-specific derivative skill;
+- contribute benchmark cases and cross-implementation comparisons;
+- connect the structured outputs to Nextflow, Snakemake, WDL, reports, or web applications;
+- translate and adapt the skill suite for your own research community.
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), the [design principles](docs/design-principles.md), and the [roadmap](docs/roadmap.md).
+
+## Quality and testing
+
+The repository includes skill-format validation, Atlas validation, deterministic unit tests, behavior evals, local installation checks, and GitHub Actions CI.
+
+```bash
+python scripts/validate_repo.py
+python -m unittest discover -s tests -v
+```
+
+## Citation
+
+If cfDNA Skills supports your work, cite this repository together with the original methods, software, and datasets used in the analysis. Citation metadata are available in [`CITATION.cff`](CITATION.cff).
+
+## License
+
+cfDNA Skills is released under the **[Apache License 2.0](LICENSE)**. You may use, modify, distribute, and build commercial or academic derivatives under its terms.
+
+The Evidence Atlas preserves direct links to original projects and data repositories so their citations, licenses, and access conditions remain discoverable throughout the research workflow.
+
+---
+
+<p align="center">
+  Initiated by <strong>T-Zevin</strong> · Built for the cfDNA research community
+</p>

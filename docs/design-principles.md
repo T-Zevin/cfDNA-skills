@@ -1,38 +1,40 @@
 # Design principles
 
-## Decision artifacts, not fluent answers
+## Decision artifacts
 
-The product unit is a Research Passport, Reproducibility Passport, or Data Readiness Certificate. Each artifact exposes its evidence, assumptions, exclusions, failure modes, and next decision. A polished paragraph without this audit trail is incomplete.
+The core product is a Research Passport, Reproducibility Passport, or Data Readiness Certificate. Each artifact organizes evidence, assumptions, methods, requirements, and next actions into a format that can be reviewed, shared, versioned, and connected to downstream workflows.
 
-## Three layers
+## Three coordinated layers
 
-1. **Skill layer** — converts an open scientific question into a controlled decision process.
+1. **Skill layer** — turns an open scientific question into a controlled research workflow.
 2. **Evidence layer** — indexes methods, datasets, sources, licenses, and compatibility rules.
-3. **Deterministic layer** — performs reproducible checks on manifests, alignment headers, repositories, schemas, and registries.
+3. **Deterministic layer** — performs repeatable checks on manifests, alignment headers, repositories, schemas, and registries.
 
-The skill may interpret deterministic output; it must not contradict a fatal check without explaining the new evidence.
+The three layers combine domain judgment with reproducible inspection.
 
-## Evidence discipline
+## Evidence provenance
 
-- Verified information is supported by a primary or official source inspected for the current task.
-- Inferred information follows from verified facts but was not reported directly.
-- Assumed information is introduced to let a branch proceed and must remain visible.
-- Unknown information is decision-relevant and unavailable.
+Every important fact can carry one of four states:
 
-Search results and secondary summaries are discovery aids, not sufficient support for consequential claims.
+- **Verified** — supported by a primary paper, official repository, official documentation, or inspected artifact;
+- **Inferred** — derived transparently from verified information;
+- **Assumed** — introduced explicitly to support scenario planning;
+- **Unknown** — retained as a visible information request.
 
-## Compatibility before popularity
+This evidence ledger makes results easier to review and update as new information becomes available.
 
-A well-known method can still be unsupported when fragment boundaries, reference resources, assay chemistry, cohort structure, depth, or metadata are incompatible. Method selection starts from observability and intended claim, not citation count.
+## Compatibility intelligence
 
-## Reproduction is graded
+Method selection is based on observability and research intent. The compatibility layer connects each analysis to assay chemistry, file type, fragment information, depth, reference assets, metadata, cohort structure, and validation design.
 
-Reproduction may be conceptual, feature-level, numerical, figure-level, or claim-level. Matching a figure aesthetically does not establish numerical or implementation equivalence. Missing parameters and hidden reference assets reduce the grade explicitly.
+## Graded reproducibility
 
-## Clinical restraint
+Reproduction can be evaluated at conceptual, feature, numerical, figure, and claim levels. This creates useful milestones for paper reconstruction and enables cross-implementation comparison with explicit acceptance criteria.
 
-Selected case-control performance does not establish population screening value, clinical utility, regulatory readiness, or patient benefit. The skills keep exploratory research separate from patient-specific decisions.
+## Research translation
+
+The Passport architecture keeps discovery, validation, clinical context, and intended use connected. It helps teams communicate what a dataset demonstrates, how the result was produced, and what evidence should be collected next.
 
 ## Extensibility with provenance
 
-The repository is designed for forks and disease- or assay-specific derivatives. Extensions should retain source provenance, verification dates, license information, compatibility requirements, and failing evals—not only successful examples.
+The repository supports disease-, assay-, workflow-, institution-, and language-specific derivatives. Extensions retain source provenance, verification dates, license information, compatibility requirements, schemas, and eval cases so the ecosystem can grow coherently.
