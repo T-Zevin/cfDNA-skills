@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Replay"
+  short_description: "Reproduce canonical cfDNA methods and pipelines"
+  default_prompt: "Use $cfdna-replay to reconstruct and replay this cfDNA paper or standard analysis on public or local data."

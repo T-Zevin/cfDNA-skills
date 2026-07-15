@@ -23,7 +23,18 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-ITEMS=("_shared" "cfdna-research" "cfdna-reproduce" "cfdna-inspect")
+ITEMS=(
+  "_shared"
+  "cfdna-discovery"
+  "cfdna-replay"
+  "cfdna-cancer-screening"
+  "cfdna-cancer-profiling"
+  "cfdna-cancer-monitoring"
+  "cfdna-transplant"
+  "cfdna-prenatal"
+  "cfdna-tissue-origin"
+)
+LEGACY_ITEMS=("cfdna-research" "cfdna-reproduce" "cfdna-inspect")
 
 if [[ "$MODE" == "check" ]]; then
   for item in "${ITEMS[@]}"; do
@@ -41,10 +52,13 @@ if [[ "$MODE" == "check" ]]; then
 fi
 
 mkdir -p "$DESTINATION"
+for item in "${LEGACY_ITEMS[@]}"; do
+  rm -rf "$DESTINATION/$item"
+done
 for item in "${ITEMS[@]}"; do
   rm -rf "$DESTINATION/$item"
   cp -R "$ROOT/skills/$item" "$DESTINATION/$item"
 done
 
 echo "Installed cfDNA Skills in $DESTINATION"
-echo "Available skills: cfdna-research, cfdna-reproduce, cfdna-inspect"
+echo "Available skills: cfdna-discovery, cfdna-replay, cfdna-cancer-screening, cfdna-cancer-profiling, cfdna-cancer-monitoring, cfdna-transplant, cfdna-prenatal, cfdna-tissue-origin"

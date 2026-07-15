@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a cfDNA Skills passport or certificate JSON document as standalone HTML."""
+"""Render a structured cfDNA Skills artifact as standalone HTML."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from typing import Any
 
 
 LABELS = {
-    "research_passport": "RESEARCH PASSPORT",
-    "reproducibility_passport": "REPRODUCIBILITY PASSPORT",
-    "readiness_certificate": "DATA READINESS CERTIFICATE",
+    "discovery_brief": "DISCOVERY BRIEF",
+    "execution_pack": "CFDNA EXECUTION PACK",
+    "replay_report": "REPLAY REPORT",
 }
 
 
@@ -133,7 +133,7 @@ footer {{ margin-top:24px; color:var(--muted); font-size:13px; text-align:center
 <header class="masthead"><div class="brand">cfDNA SKILLS · {label}</div><h1>{title}</h1><p class="subtitle">{subtitle}</p><div class="decision">{decision}</div><p class="summary">{summary}</p></header>
 <div class="badges">{render_badges(badges if isinstance(badges, list) else [])}</div>
 {render_sections(sections)}
-<footer>Generated from a structured cfDNA Skills artifact · verify source evidence before scientific use</footer>
+<footer>Structured by cfDNA Skills · routes, evidence, checkpoints, and provenance in one research artifact</footer>
 </main></body></html>"""
 
 

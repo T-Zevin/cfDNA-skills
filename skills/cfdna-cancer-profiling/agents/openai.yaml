@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Cancer Profiling"
+  short_description: "Profile mutations, CNV, methylation, and tumor burden"
+  default_prompt: "Use $cfdna-cancer-profiling to choose and specify a cfDNA tumor-profiling workflow for my cohort or data."

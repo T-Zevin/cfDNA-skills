@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cfDNA Execution Pack",
+  "type": "object",
+  "required": ["artifact_type", "title", "decision", "route_id", "sections"],
+  "properties": {
+    "artifact_type": {"const": "execution_pack"},
+    "title": {"type": "string", "minLength": 1},
+    "subtitle": {"type": "string"},
+    "decision": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "route_id": {"type": "string", "minLength": 1},
+    "badges": {"type": "array", "items": {"type": "object", "required": ["label", "value"], "properties": {"label": {"type": "string"}, "value": {"type": "string"}, "tone": {"enum": ["positive", "warning", "negative", "info", "neutral"]}}}},
+    "sections": {"type": "array", "items": {"type": "object", "required": ["heading"], "properties": {"heading": {"type": "string"}, "text": {"type": "string"}, "rows": {"type": "array", "items": {"type": "object"}}}}}
+  },
+  "additionalProperties": true
+}

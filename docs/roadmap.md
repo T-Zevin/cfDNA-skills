@@ -1,31 +1,33 @@
 # Roadmap
 
-## 0.1 — Public foundation
+## 0.2 — Application-first ecosystem
 
-- Three focused skills and three signature artifacts
-- Seed Evidence Atlas for methods, datasets, and compatibility rules
-- Manifest, alignment-header, and repository inventory checks
-- Structured artifact schemas, rendered examples, tests, and installation script
+- One discovery entry point, one replay engine, and six application skills
+- Nineteen canonical routes across oncology, transplantation, prenatal research, and tissue origin
+- Discovery Brief, cfDNA Execution Pack, and Replay Report contracts
+- Shared Evidence Atlas and public 76-record Literature Atlas
+- Manifest, alignment-header, repository, route, schema, and export validation
+- Bilingual documentation, rendered examples, behavior evals, tests, and installation script
 
-## 0.2 — Broader evidence coverage
+## 0.3 — Route Pack depth
 
-- Community-reviewed dataset and method expansion
-- Pre-analytical protocol and assay-chemistry registries
-- Versioned parameter profiles for major fragmentomics implementations
-- Atlas provenance changelog and record-level review ownership
+- Community-reviewed pre-analytical and assay protocols for each route
+- Versioned parameter profiles for major cfDNA implementations
+- Route-specific sample-size, control, batch, and validation checklists
+- More public datasets mapped to executable reuse scenarios
 
-## 0.3 — Reproduction benchmark
+## 0.4 — Reproduction benchmark
 
-- Open benchmark tasks with frozen inputs and expected intermediate outputs
-- Cross-implementation concordance for WPS, end motifs, fragmentation ratios, CNV, and nucleosome features
-- Reproduction grading backed by executable checks
+- Frozen public benchmark inputs with expected intermediate outputs
+- Cross-implementation concordance for WPS, end motifs, fragmentation ratios, CNV, methylation, and tumor fraction
+- Replay grading backed by executable checkpoint tests
 
-## 0.4 — Workflow adapters
+## 0.5 — Workflow adapters
 
 - Structured exports for Nextflow, Snakemake, WDL, and report systems
 - Privacy-preserving local inspection adapters
-- Optional web interface built on the same schemas rather than a separate decision engine
+- Optional interfaces built on the same route and artifact contracts
 
 ## Long-term direction
 
-Become a community-maintained decision and reproducibility layer for cfDNA research: broad enough to discover the field, strict enough to reject invalid analyses, and transparent enough to improve through forks and review.
+Become the community-maintained discovery and reproducibility layer for cfDNA research: one memorable front door, broad application coverage, executable canonical routes, and an evidence base that improves through open review.

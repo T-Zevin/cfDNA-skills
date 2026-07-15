@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Cancer Screening"
+  short_description: "Design cfDNA early-detection and screening routes"
+  default_prompt: "Use $cfdna-cancer-screening to design an evidence-grounded cfDNA cancer-screening workflow from sampling to analysis."

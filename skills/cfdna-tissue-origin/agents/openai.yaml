@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Tissue Origin"
+  short_description: "Study tissue origin, cell death, and organ injury"
+  default_prompt: "Use $cfdna-tissue-origin to design or replay a cfDNA tissue-of-origin, cell-death, or organ-injury study."

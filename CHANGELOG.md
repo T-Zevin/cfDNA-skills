@@ -1,11 +1,17 @@
 # Changelog
 
-All notable changes to cfDNA Skills will be recorded here.
+All notable changes to cfDNA Skills are recorded here.
+
+## 0.2.0 — 2026-07-15
+
+- Rebuilt the project as one discovery entry point, one replay engine, and six application skills.
+- Added 19 canonical route packs for screening, profiling, monitoring, transplantation, prenatal research, and tissue origin.
+- Introduced Discovery Brief, cfDNA Execution Pack, and Replay Report contracts.
+- Added a searchable route catalog, route validation, new examples, and domain behavior evals.
+- Reworked the bilingual README, ecosystem illustration, installation, documentation, and contribution model.
+- Preserved and integrated the 76-record Literature Atlas, Evidence Atlas, and deterministic inspection tools.
 
 ## 0.1.0-alpha — 2026-07-14
 
-- Introduced `cfdna-research`, `cfdna-reproduce`, and `cfdna-inspect`.
-- Defined Research Passport, Reproducibility Passport, and Data Readiness Certificate contracts.
-- Added the seed Evidence Atlas with method, dataset, and compatibility records.
-- Added deterministic manifest, alignment-header, repository, Atlas, and rendering tools.
-- Added bilingual documentation, rendered examples, behavioral evals, tests, and CI.
+- Introduced the initial research, reproduction, and inspection skills.
+- Added the seed Evidence Atlas, literature exports, deterministic tools, examples, tests, and CI.

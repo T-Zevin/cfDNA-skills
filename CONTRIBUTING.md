@@ -1,14 +1,14 @@
 # Contributing to cfDNA Skills
 
-Thank you for improving a shared, reusable layer for cfDNA research. Contributions may be new literature, evidence records, compatibility rules, deterministic checks, eval cases, documentation, or a derivative skill.
+cfDNA Skills is designed for community reuse. Contributions may add a canonical route, replay checkpoint, literature record, method, dataset, compatibility rule, deterministic check, evaluation case, workflow adapter, translation, or derivative skill.
 
 ## Before opening a pull request
 
-1. Keep scientific claims traceable to a primary paper, official repository, official documentation, or registered dataset.
-2. Record the exact URL and `verified_on` date. Mark uncertainty rather than completing missing facts from memory.
-3. Do not commit controlled data, participant identifiers, access tokens, copyrighted supplements, or copied third-party source code.
-4. Preserve original software and dataset licenses. An Atlas entry is an index, not relicensing.
-5. Add or update an eval case when a contribution changes a scientific decision.
+1. Connect scientific claims to a primary paper, official repository, official documentation, or registered dataset.
+2. Record the exact source URL and `verified_on` date for Atlas additions.
+3. Preserve original software and dataset licenses. An index entry does not relicense upstream work.
+4. Keep controlled data, participant identifiers, credentials, copyrighted supplements, and copied third-party code out of the repository.
+5. Add or update an evaluation case when a contribution changes a routing or scientific decision.
 6. Run:
 
 ```bash
@@ -16,13 +16,27 @@ python scripts/validate_repo.py
 python -m unittest discover -s tests -v
 ```
 
+## Add or improve a Route Pack
+
+A route belongs under one of the six application skills and follows [`route-pack-standard.md`](skills/_shared/core/route-pack-standard.md). A useful contribution specifies:
+
+- intended use and target population;
+- specimen, pre-analytical, and assay requirements;
+- prior-information state;
+- observable signals and analysis family;
+- checkpoints from raw input to result;
+- control and validation architecture;
+- primary literature and compatible public datasets.
+
+Update [`catalog.json`](skills/_shared/routes/catalog.json), the relevant domain `references/routes.md`, and at least one eval case. Propose a new top-level skill only when the work represents a durable application domain rather than a single assay or algorithm.
+
+## Add a replay checkpoint
+
+Replay contributions should identify the source artifact, original implementation when available, required inputs, parameter provenance, expected intermediate output, comparison metric, and acceptance criterion. Favor compact public inputs that can become stable benchmarks.
+
 ## Evidence Atlas records
 
-Keep each JSONL record on one line. Prefer stable identifiers and official URLs. Describe exact inputs, assay assumptions, known limitations, and implementation status. A method that exists is not automatically compatible with a proposed dataset.
-
-### Literature suggestions
-
-Propose literature with a DOI or PMID, one primary role, one primary topic, and a one-sentence reuse case. Favor papers that established a signal, introduced a reusable method, independently validated a claim, benchmarked a workflow, or released a resource. Metadata should match PubMed and the publisher record.
+Keep each JSONL record on one line. Prefer stable identifiers and official URLs. Describe exact inputs, assay assumptions, implementation status, and practical reuse value.
 
 After changing `skills/_shared/atlas/literature.jsonl`, rebuild the public exports:
 
@@ -30,24 +44,10 @@ After changing `skills/_shared/atlas/literature.jsonl`, rebuild the public expor
 python scripts/build_literature_outputs.py
 ```
 
-## Skill changes
-
-Each skill must remain focused on its signature artifact:
-
-- `cfdna-research` decides study and analysis feasibility;
-- `cfdna-reproduce` reconstructs and grades reproduction;
-- `cfdna-inspect` establishes data readiness.
-
-Cross-cutting scientific rules belong in `skills/_shared`. Deterministic checks belong in scripts; scientific judgment and escalation rules belong in `SKILL.md` or references.
-
-## Derivative works
-
-We welcome forks for specific cancers, assays, languages, institutions, or workflow engines. Please state what changed, retain required Apache-2.0 notices, and preserve attribution for upstream evidence sources.
-
 ## Pull request checklist
 
-- [ ] Primary sources and verification dates are present.
-- [ ] License and access restrictions are explicit.
-- [ ] Unknowns are not silently converted to facts.
-- [ ] Tests and repository validation pass.
+- [ ] The contribution fits one public skill and, when applicable, one route ID.
+- [ ] Primary sources, provenance, and verification dates are present.
+- [ ] License and access conditions are recorded.
+- [ ] Route, schema, repository, and unit tests pass.
 - [ ] No sensitive or restricted data are included.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Transplant"
+  short_description: "Design donor-derived cfDNA transplant studies"
+  default_prompt: "Use $cfdna-transplant to select a donor-derived cfDNA route for kidney, heart, lung, or liver transplantation."

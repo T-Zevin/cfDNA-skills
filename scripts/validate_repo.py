@@ -11,7 +11,16 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("cfdna-research", "cfdna-reproduce", "cfdna-inspect")
+SKILLS = (
+    "cfdna-discovery",
+    "cfdna-replay",
+    "cfdna-cancer-screening",
+    "cfdna-cancer-profiling",
+    "cfdna-cancer-monitoring",
+    "cfdna-transplant",
+    "cfdna-prenatal",
+    "cfdna-tissue-origin",
+)
 FORBIDDEN = ("TODO", "TBD", "YOUR_NAME", "example.com/repository")
 
 
@@ -112,6 +121,14 @@ def main() -> int:
     )
     if atlas.returncode:
         errors.append(atlas.stderr.strip() or atlas.stdout.strip())
+    routes = subprocess.run(
+        [sys.executable, str(ROOT / "skills" / "_shared" / "scripts" / "validate_routes.py")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if routes.returncode:
+        errors.append(routes.stderr.strip() or routes.stdout.strip())
     literature_outputs = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "build_literature_outputs.py"), "--check"],
         capture_output=True,
@@ -125,7 +142,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print(f"Repository valid: {len(SKILLS)} skills, JSON/JSONL, local links, Evidence Atlas, and literature exports checked.")
+    print(f"Repository valid: {len(SKILLS)} skills, 19 routes, JSON/JSONL, local links, Evidence Atlas, and literature exports checked.")
     return 0
 
 

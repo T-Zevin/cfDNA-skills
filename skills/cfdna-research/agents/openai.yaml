@@ -1,4 +1,0 @@
-interface:
-  display_name: "cfDNA Research"
-  short_description: "Design evidence-grounded cfDNA studies and research passports"
-  default_prompt: "Use $cfdna-research to design and critically audit my cfDNA study."

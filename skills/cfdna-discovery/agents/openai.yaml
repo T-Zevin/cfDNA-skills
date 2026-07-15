@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Discovery"
+  short_description: "Find the right end-to-end cfDNA research route"
+  default_prompt: "Use $cfdna-discovery to understand my samples, goal, and constraints, then select the best cfDNA route."

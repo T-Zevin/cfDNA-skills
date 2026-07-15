@@ -1,0 +1,41 @@
+name: Propose or improve a canonical route
+description: Add a new cfDNA Route Pack or strengthen an existing one.
+title: "[Route]: "
+labels: ["route"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Domain skill
+      placeholder: cfdna-cancer-screening
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Proposed route ID or existing route ID
+      placeholder: screening-fragmentomics-wgs
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Intended use, population, and research value
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Specimen, assay, analysis, checkpoints, and validation
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary papers, code, protocols, and public datasets
+    validations:
+      required: true
+  - type: textarea
+    id: benchmark
+    attributes:
+      label: Suggested replay or benchmark case

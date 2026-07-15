@@ -1,0 +1,48 @@
+{
+  "artifact_type": "discovery_brief",
+  "title": "50 HCC cases + 50 healthy controls · 5× WGS",
+  "subtitle": "From an initial cohort description to one routed cfDNA study",
+  "decision": "SELECTED — screening-fragmentomics-wgs",
+  "summary": "The strongest first route is a tumor-naive, genome-wide fragmentomics discovery study using paired-end plasma WGS. The immediate objective is to establish a reproducible feature and validation workflow before expanding the clinical claim or adding modalities.",
+  "route_id": "screening-fragmentomics-wgs",
+  "handoff_skill": "cfdna-cancer-screening",
+  "badges": [
+    {"label": "Entry mode", "value": "Run", "tone": "info"},
+    {"label": "Cohort", "value": "50 HCC / 50 healthy", "tone": "positive"},
+    {"label": "Assay", "value": "5× paired-end WGS", "tone": "positive"},
+    {"label": "Route", "value": "Fragmentomics", "tone": "info"}
+  ],
+  "sections": [
+    {
+      "heading": "Routing evidence",
+      "rows": [
+        {"fact": "Case-control HCC cohort", "status": "Verified", "effect": "Routes to cancer screening discovery"},
+        {"fact": "5× paired-end plasma WGS", "status": "Verified", "effect": "Supports genome-wide fragment features"},
+        {"fact": "Tumor tissue or patient-specific variants", "status": "Not required", "effect": "Favors tumor-naive route"},
+        {"fact": "Tube, processing, library, batch, stage", "status": "Requested", "effect": "Completes readiness gates G1–G3"}
+      ]
+    },
+    {
+      "heading": "Route decision",
+      "rows": [
+        {"route": "screening-fragmentomics-wgs", "status": "Selected", "reason": "Direct match to assay and discovery objective"},
+        {"route": "profiling-cnv-tumor-fraction", "status": "Comparator", "reason": "Useful orthogonal WGS signal"},
+        {"route": "monitoring-tumor-informed-mrd", "status": "Excluded", "reason": "No longitudinal design or personalized variant set"}
+      ]
+    },
+    {
+      "heading": "Readiness snapshot",
+      "rows": [
+        {"gate": "G0 Intended use", "status": "Ready", "next": "Lock discovery endpoint"},
+        {"gate": "G1 Specimen provenance", "status": "Conditional", "next": "Add collection and processing metadata"},
+        {"gate": "G2 Signal observability", "status": "Conditional", "next": "Confirm library, trimming, duplicate policy"},
+        {"gate": "G3 Validation", "status": "Conditional", "next": "Lock participant split and batch overlap"},
+        {"gate": "G4 Execution", "status": "Next", "next": "Build the domain Execution Pack"}
+      ]
+    },
+    {
+      "heading": "Exact handoff",
+      "text": "Use $cfdna-cancer-screening with route screening-fragmentomics-wgs. Build a cfDNA Execution Pack for 50 HCC cases, 50 healthy controls, and 5× paired-end plasma WGS; include pre-analytical fields, fragment construction, QC, feature families, leakage-safe modeling, orthogonal CNV/tumor-fraction comparison, checkpoints, and validation deliverables."
+    }
+  ]
+}

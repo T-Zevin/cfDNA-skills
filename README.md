@@ -1,66 +1,105 @@
 <p align="center">
-  <img src="assets/hero-gpt.png" alt="cfDNA Skills — Research, Reproduce, Inspect" width="100%">
+  <img src="assets/hero-ecosystem-gpt.png" alt="cfDNA Skills — From samples to reproducible cfDNA results" width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml"><img src="https://github.com/T-Zevin/cfDNA-skills/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-0B7285.svg" alt="Apache-2.0 License"></a>
-  <img src="https://img.shields.io/badge/AI%20Skills-3-6F42C1.svg" alt="Three AI Skills">
+  <img src="https://img.shields.io/badge/AI%20Skills-8-6F42C1.svg" alt="Eight AI Skills">
+  <img src="https://img.shields.io/badge/Canonical%20Routes-19-2357A6.svg" alt="19 canonical routes">
   <a href="literature/README.md"><img src="https://img.shields.io/badge/Literature%20Atlas-76%20reviewed-167D8D.svg" alt="76 reviewed literature records"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Pull requests welcome"></a>
 </p>
 
 <p align="center">
-  <strong>AI skills and a curated evidence atlas for cfDNA research.</strong><br>
-  Design stronger studies, reconstruct published methods, and establish data readiness from one extensible system.
+  <strong>An application-first AI skill ecosystem for cfDNA research.</strong><br>
+  Start with a question, specimen, dataset, or paper. Leave with a routed study design, an executable analysis plan, or an auditable reproduction.
 </p>
 
 <p align="center">
   <a href="README_CN.md">中文</a> ·
-  <a href="#the-three-skills">Skills</a> ·
-  <a href="#literature-atlas">Literature</a> ·
+  <a href="#one-front-door-eight-skills">Skills</a> ·
+  <a href="#nineteen-canonical-routes">Routes</a> ·
   <a href="#evidence-atlas">Evidence Atlas</a> ·
-  <a href="#examples">Examples</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 ---
 
-## The three skills
+## One front door, eight skills
 
-| | Skill | What it does | Signature output |
-|---|---|---|---|
-| 🧭 | [`cfdna-research`](skills/cfdna-research/SKILL.md) | Designs cfDNA studies, prioritizes compatible methods, discovers reusable datasets, and builds validation strategies | **cfDNA Research Passport** |
-| 🔁 | [`cfdna-reproduce`](skills/cfdna-reproduce/SKILL.md) | Reconstructs computational and experimental methods from papers, supplements, data records, and code repositories | **Reproducibility Passport** |
-| 🔍 | [`cfdna-inspect`](skills/cfdna-inspect/SKILL.md) | Inspects manifests, FASTQ/BAM/CRAM metadata, batch structure, file provenance, and analysis compatibility | **Data Readiness Certificate** |
+Most users only need one command: **`$cfdna-discovery`**. It interviews the researcher, identifies the intended use and available material, checks readiness, and hands the task to the correct specialist.
 
-Together they create a continuous research loop:
+| Role | Skill | What it delivers |
+|---|---|---|
+| Front door | [`cfdna-discovery`](skills/cfdna-discovery/SKILL.md) | Selects one defensible route and issues a **Discovery Brief** |
+| Reproduction engine | [`cfdna-replay`](skills/cfdna-replay/SKILL.md) | Reconstructs a paper or canonical method and issues a **Replay Report** |
+| Cancer early detection | [`cfdna-cancer-screening`](skills/cfdna-cancer-screening/SKILL.md) | Designs screening, multicancer detection, or nodule-triage workflows |
+| Tumor characterization | [`cfdna-cancer-profiling`](skills/cfdna-cancer-profiling/SKILL.md) | Designs mutation, CNV, methylation, and tumor-fraction workflows |
+| Longitudinal oncology | [`cfdna-cancer-monitoring`](skills/cfdna-cancer-monitoring/SKILL.md) | Designs MRD, recurrence, response, and resistance workflows |
+| Transplantation | [`cfdna-transplant`](skills/cfdna-transplant/SKILL.md) | Designs donor-derived cfDNA and allograft-injury workflows |
+| Prenatal research | [`cfdna-prenatal`](skills/cfdna-prenatal/SKILL.md) | Designs fetal-fraction, aneuploidy, and monogenic prenatal workflows |
+| Tissue and cell origin | [`cfdna-tissue-origin`](skills/cfdna-tissue-origin/SKILL.md) | Designs tissue-of-origin, nucleosome, cfChIP, and organ-injury workflows |
 
 ```mermaid
 flowchart LR
-    Q[Research question] --> R[cfDNA Research]
-    P[Paper or protocol] --> X[cfDNA Reproduce]
-    D[Data and metadata] --> I[cfDNA Inspect]
-    A[(Evidence Atlas)] --> R
-    A --> X
-    A --> I
-    X --> R
-    I --> R
-    R --> O[Decision-ready study plan]
+    U["Question · specimen · data · paper"] --> D["cfDNA Discovery"]
+    D --> S["Cancer Screening"]
+    D --> P["Cancer Profiling"]
+    D --> M["Cancer Monitoring"]
+    D --> T["Transplant"]
+    D --> N["Prenatal"]
+    D --> O["Tissue Origin"]
+    R["cfDNA Replay"] <--> D
+    A[("Evidence Atlas")] --> D
+    A --> R
+    A --> S
+    A --> P
+    A --> M
+    A --> T
+    A --> N
+    A --> O
 ```
 
-## Why cfDNA Skills
+## The operating model
 
-- **Domain-native reasoning** — fragmentomics, nucleosome footprints, end motifs, methylation, CNV, tumor fraction, mutation, MRD, tissue of origin, early detection, monitoring, prenatal, and transplant applications.
-- **Decision-ready artifacts** — every task becomes a structured Passport or Certificate that can be reviewed, shared, versioned, and rendered.
-- **Evidence provenance** — recommendations connect to original papers, official repositories, software versions, access conditions, and verification dates.
-- **Compatibility intelligence** — method selection is matched to assay design, file type, fragment observability, reference resources, cohort structure, and intended use.
-- **Deterministic companion tools** — repeatable checks for manifests, alignment headers, repositories, schemas, and Atlas records complement agent reasoning.
-- **Built for extension** — laboratories and developers can add disease-specific knowledge, datasets, quality rules, workflow adapters, and new cfDNA skills.
+Each domain skill supports the same three entry modes:
+
+- **Plan** — design sampling, processing, assay, sequencing, analysis, and validation before data exist.
+- **Run** — inspect existing specimens or files and turn them into an analysis-ready execution plan.
+- **Replay** — reproduce a canonical method on public or local data before extending it to a new study.
+
+The system produces three reusable artifacts:
+
+1. **Discovery Brief** — the selected route, decisive assumptions, readiness gates, and exact handoff.
+2. **cfDNA Execution Pack** — specimen-to-result protocol, pipeline contract, checkpoints, validation plan, and deliverables.
+3. **Replay Report** — paper-to-implementation reconstruction, checkpoint ladder, equivalence assessment, and results ledger.
+
+## Nineteen canonical routes
+
+The public interface stays small while the route catalog carries the domain detail. The first release includes 19 route packs across six applications:
+
+| Domain | Included route families |
+|---|---|
+| Cancer screening | low-pass WGS fragmentomics; methylation screening; multimodal screening |
+| Cancer profiling | targeted mutation profiling; genome-wide CNV/tumor fraction; methylation profiling |
+| Cancer monitoring | tumor-informed MRD; tumor-naive monitoring; serial response/resistance |
+| Transplant | kidney, heart, lung, and liver donor-derived cfDNA |
+| Prenatal | aneuploidy, fetal fraction, and monogenic prenatal research |
+| Tissue origin | nucleosome/WPS, methylation deconvolution, and cfChIP/cell-state inference |
+
+Routes are stored in [`skills/_shared/routes/catalog.json`](skills/_shared/routes/catalog.json) and can be queried deterministically:
+
+```bash
+python skills/_shared/scripts/query_routes.py --text "early detection"
+python skills/_shared/scripts/query_routes.py --skill cfdna-cancer-monitoring
+python skills/_shared/scripts/query_routes.py --assay low-pass-wgs --format json
+```
 
 ## Quick start
 
-### Codex
+### Install for Codex
 
 ```bash
 git clone https://github.com/T-Zevin/cfDNA-skills.git
@@ -68,62 +107,36 @@ cd cfDNA-skills
 bash scripts/install-codex-skills.sh
 ```
 
-Then call a skill directly:
+Start at the front door:
 
 ```text
-Use $cfdna-research to create a Research Passport for 50 liver-cancer cases,
-50 healthy controls, and 5× paired-end WGS.
+Use $cfdna-discovery. I have 50 liver-cancer cases, 50 healthy controls,
+and 5× paired-end plasma WGS. Choose the strongest route and tell me exactly
+what information, analysis, controls, and validation I need next.
+```
+
+Or call a specialist directly:
+
+```text
+Use $cfdna-cancer-monitoring to design a tumor-informed longitudinal MRD study.
 ```
 
 ```text
-Use $cfdna-reproduce to reconstruct the paper's WPS and end-motif analyses,
-including definitions, dependencies, intermediate outputs, and acceptance tests.
+Use $cfdna-replay to reproduce this paper's WPS and end-motif analyses,
+including inputs, parameters, checkpoints, expected outputs, and equivalence tests.
 ```
 
-```text
-Use $cfdna-inspect to inspect this BAM and sample_manifest.csv and issue a
-Data Readiness Certificate for DELFI-like fragmentation analysis.
-```
-
-Check that the installed skills match the repository:
+Check that an installed copy matches the repository:
 
 ```bash
 bash scripts/install-codex-skills.sh --check
 ```
 
-### Other skill-enabled agents
+For other skill-enabled agents, install `skills/_shared` and all eight `skills/cfdna-*` directories as siblings.
 
-Install `skills/_shared` and all `skills/cfdna-*` directories as siblings in the agent's skill directory. The shared structure gives every skill access to the same evidence policy, terminology, Atlas, schemas, and deterministic tools.
+## Evidence Atlas
 
-## Repository map
-
-| Directory | Purpose |
-|---|---|
-| [`skills/`](skills) | The three public skills plus their shared evidence, schemas, and tools |
-| [`literature/`](literature) | Browsable, spreadsheet, TSV, BibTeX, and machine-readable literature index |
-| [`examples/`](examples) | Ready-to-open examples of each signature artifact |
-| [`evals/`](evals) | Behavioral evaluation cases for the three skills |
-| [`docs/`](docs) | Design principles, Atlas schema, and roadmap |
-| [`scripts/`](scripts) | Installation, validation, and export builders |
-| [`tests/`](tests) | Deterministic tests and fixtures |
-
-## Signature outputs
-
-### cfDNA Research Passport
-
-A compact study dossier containing the research objective, available evidence, feasibility envelope, method priorities, dataset candidates, validation architecture, risk controls, and next actions.
-
-### Reproducibility Passport
-
-A paper-to-protocol reconstruction containing the artifact inventory, dependency chain, parameter map, implementation-equivalence matrix, minimum reproduction, full reproduction, and acceptance criteria.
-
-### Data Readiness Certificate
-
-An analysis-specific readiness record containing file and metadata findings, compatibility decisions, cohort structure, technical requirements, and release conditions.
-
-## Literature Atlas
-
-The [cfDNA Literature Atlas](literature/README.md) turns the field's core literature into a reusable product layer: **76 reviewed records from 1997–2025**, classified as landmarks, methods, independent validations, benchmarks, resources, guidance, and reviews.
+The shared [`Evidence Atlas`](skills/_shared/atlas) connects routes to methods, datasets, compatibility rules, and primary literature. The public [cfDNA Literature Atlas](literature/README.md) currently contains **76 reviewed records from 1997–2025**.
 
 | Use it as | Open |
 |---|---|
@@ -133,42 +146,27 @@ The [cfDNA Literature Atlas](literature/README.md) turns the field's core litera
 | Reference-manager library | [BibTeX](literature/references.bib) |
 | Agent knowledge source | [JSONL registry](skills/_shared/atlas/literature.jsonl) |
 
-Each record connects the paper to its practical role, topic, application, assay, DOI, PubMed record, and—when available—official code and data.
-
-## Evidence Atlas
-
-The shared [`Evidence Atlas`](skills/_shared/atlas) is the knowledge backbone of cfDNA Skills. It currently includes:
-
-- method records with signal families, inputs, outputs, implementations, licenses, requirements, and quality considerations;
-- dataset records with cohorts, assays, accessions, access conditions, reuse scenarios, and source links;
-- literature records linking landmark evidence, methods, validations, benchmarks, resources, code, and data;
-- compatibility rules that connect scientific questions to required data and metadata;
-- structured schemas and controlled decision terminology.
-
-Search it locally:
+Search locally:
 
 ```bash
 python skills/_shared/scripts/query_atlas.py methods --text fragment --input-format bam
 python skills/_shared/scripts/query_atlas.py datasets --disease cancer
 python skills/_shared/scripts/query_atlas.py literature --topic methylation --role method
-python skills/_shared/scripts/validate_atlas.py
 ```
 
-See the [Atlas schema and review guide](docs/atlas-schema.md) to add literature, a method, a dataset, or a compatibility rule.
-
-## Deterministic tools
+## Deterministic companion tools
 
 ```bash
-# Audit duplicate IDs, participant splits, batch structure, balance, and metadata
-python skills/cfdna-inspect/scripts/audit_manifest.py sample_manifest.csv
+# Audit sample manifests and cohort structure
+python skills/cfdna-discovery/scripts/audit_manifest.py sample_manifest.csv
 
-# Inspect BAM/CRAM integrity and alignment metadata with samtools
-python skills/cfdna-inspect/scripts/inspect_alignment.py sample.bam
+# Inspect BAM/CRAM integrity and alignment metadata
+python skills/cfdna-discovery/scripts/inspect_alignment.py sample.bam
 
-# Inventory paper-code artifacts, environments, licenses, and SHA-256 checksums
-python skills/cfdna-reproduce/scripts/inventory_repository.py paper-code --format markdown
+# Inventory paper-code artifacts, environments, licenses, and checksums
+python skills/cfdna-replay/scripts/inventory_repository.py paper-code --format markdown
 
-# Render a structured Passport or Certificate as standalone HTML
+# Render a structured output as standalone HTML
 python skills/_shared/scripts/render_artifact.py input.json output.html
 ```
 
@@ -176,25 +174,27 @@ python skills/_shared/scripts/render_artifact.py input.json output.html
 
 | Artifact | Scenario | View |
 |---|---|---|
-| Research Passport | 50 HCC cases, 50 healthy controls, 5× WGS | [HTML](examples/outputs/research-passport.html) · [JSON](examples/inputs/research-hcc.json) |
-| Reproducibility Passport | WPS and end-motif reconstruction | [HTML](examples/outputs/reproducibility-passport.html) · [JSON](examples/inputs/reproduce-wps.json) |
-| Data Readiness Certificate | BAM readiness for fragmentomics | [HTML](examples/outputs/data-readiness-certificate.html) · [JSON](examples/inputs/inspect-bam.json) |
+| Discovery Brief | 50 HCC cases, 50 controls, 5× WGS | [HTML](examples/outputs/discovery-brief.html) · [JSON](examples/inputs/discovery-hcc.json) |
+| cfDNA Execution Pack | Fragmentomics screening route | [HTML](examples/outputs/screening-execution-pack.html) · [JSON](examples/inputs/screening-fragmentomics.json) |
+| Replay Report | WPS and end-motif reconstruction | [HTML](examples/outputs/replay-report.html) · [JSON](examples/inputs/replay-wps.json) |
+
+## Repository map
+
+| Directory | Purpose |
+|---|---|
+| [`skills/`](skills) | Eight public skills plus shared route, evidence, schema, and tool layers |
+| [`literature/`](literature) | Human- and machine-readable cfDNA literature index |
+| [`examples/`](examples) | Rendered examples of the three standard artifacts |
+| [`evals/`](evals) | Behavioral cases for routing and domain decisions |
+| [`docs/`](docs) | Design principles, Atlas schema, and roadmap |
+| [`scripts/`](scripts) | Installation, validation, and export builders |
+| [`tests/`](tests) | Deterministic tests and fixtures |
 
 ## Build on it
 
-cfDNA Skills is designed for community extension. You can:
-
-- add a high-value paper, method, or public dataset to the Evidence Atlas;
-- build a cancer-, assay-, or workflow-specific derivative skill;
-- contribute benchmark cases and cross-implementation comparisons;
-- connect the structured outputs to Nextflow, Snakemake, WDL, reports, or web applications;
-- translate and adapt the skill suite for your own research community.
-
-Start with [CONTRIBUTING.md](CONTRIBUTING.md), the [design principles](docs/design-principles.md), and the [roadmap](docs/roadmap.md).
+cfDNA Skills is designed for reuse and remixing. Contributions can add a route pack, replay checkpoint, benchmark case, literature record, public dataset, workflow adapter, translation, or a specialized derivative skill. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quality and testing
-
-The repository includes skill-format validation, Atlas validation, deterministic unit tests, behavior evals, local installation checks, and GitHub Actions CI.
 
 ```bash
 python scripts/validate_repo.py
@@ -207,9 +207,7 @@ If cfDNA Skills supports your work, cite this repository together with the origi
 
 ## License
 
-cfDNA Skills is released under the **[Apache License 2.0](LICENSE)**. You may use, modify, distribute, and build commercial or academic derivatives under its terms.
-
-The Evidence Atlas preserves direct links to original projects and data repositories so their citations, licenses, and access conditions remain discoverable throughout the research workflow.
+cfDNA Skills is released under the **[Apache License 2.0](LICENSE)**. You may use, modify, distribute, and build academic or commercial derivatives under its terms.
 
 ---
 

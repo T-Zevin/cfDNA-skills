@@ -1,0 +1,49 @@
+{
+  "artifact_type": "execution_pack",
+  "title": "Genome-wide fragmentomics screening route",
+  "subtitle": "A specimen-to-result execution plan for a 5× plasma WGS cohort",
+  "decision": "EXECUTE — route screening-fragmentomics-wgs with locked checkpoints",
+  "summary": "The workflow turns paired-end plasma WGS into fragment length, regional fragmentation, end-pattern, and CNV features, then evaluates them through participant-level, batch-aware model development and a reserved confirmation set.",
+  "route_id": "screening-fragmentomics-wgs",
+  "badges": [
+    {"label": "Mode", "value": "Run", "tone": "info"},
+    {"label": "Primary assay", "value": "Paired-end WGS", "tone": "positive"},
+    {"label": "Primary signal", "value": "Fragmentomics", "tone": "positive"},
+    {"label": "Validation", "value": "Participant-level", "tone": "info"}
+  ],
+  "sections": [
+    {
+      "heading": "Specimen and assay contract",
+      "rows": [
+        {"stage": "Blood collection", "locked field": "tube, draw-to-spin, centrifugation, storage"},
+        {"stage": "Library", "locked field": "chemistry, input mass, size selection, PCR cycles"},
+        {"stage": "Sequencing", "locked field": "paired-end layout, read length, target depth, lane and batch"},
+        {"stage": "Provenance", "locked field": "participant, specimen, extraction, library, run, clinical labels"}
+      ]
+    },
+    {
+      "heading": "Pipeline checkpoints",
+      "rows": [
+        {"checkpoint": "C1", "output": "sample and file inventory", "acceptance": "one-to-one identities and checksums"},
+        {"checkpoint": "C2", "output": "fragment table", "acceptance": "locked pairing, MAPQ, duplicate, contig, and length filters"},
+        {"checkpoint": "C3", "output": "QC ledger", "acceptance": "depth, insert size, GC, duplication, contamination, batch reviewed"},
+        {"checkpoint": "C4", "output": "feature matrices", "acceptance": "sample rows and training-only transformations"},
+        {"checkpoint": "C5", "output": "model predictions", "acceptance": "participant-independent predictions with frozen preprocessing"},
+        {"checkpoint": "C6", "output": "confirmation report", "acceptance": "predeclared metrics, confidence intervals, subgroup and batch views"}
+      ]
+    },
+    {
+      "heading": "Feature program",
+      "rows": [
+        {"priority": "Core", "family": "fragment length and regional fragmentation", "purpose": "primary tumor-naive signal"},
+        {"priority": "Orthogonal", "family": "end patterns", "purpose": "independent feature family after end observability check"},
+        {"priority": "Comparator", "family": "CNV and tumor fraction", "purpose": "separate tumor burden from fragmentation signal"},
+        {"priority": "Biological", "family": "WPS/TSS aggregation", "purpose": "tissue and chromatin interpretation"}
+      ]
+    },
+    {
+      "heading": "Validation and deliverables",
+      "text": "Lock participant-level partitions before feature selection; retain outcome overlap across technical batches; fit normalization, selection, and models inside training data; export the manifest audit, fragment contract, QC ledger, feature dictionary, frozen environment, predictions, performance table, calibration, subgroup views, and full provenance record."
+    }
+  ]
+}

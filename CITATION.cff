@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If cfDNA Skills supports your work, please cite the software and the original methods used in your analysis."
-title: "cfDNA Skills: evidence-grounded AI skills for cfDNA research"
+title: "cfDNA Skills: an application-first AI skill ecosystem for cfDNA research"
 type: software
 authors:
   - name: "T-Zevin"
-version: "0.1.0-alpha"
-date-released: 2026-07-14
+version: "0.2.0"
+date-released: 2026-07-15
 url: "https://github.com/T-Zevin/cfDNA-skills"
 repository-code: "https://github.com/T-Zevin/cfDNA-skills"
 license: Apache-2.0
@@ -13,5 +13,10 @@ keywords:
   - cfDNA
   - fragmentomics
   - reproducibility
+  - cancer screening
+  - molecular monitoring
+  - transplantation
+  - prenatal research
+  - tissue of origin
   - research design
   - AI skills

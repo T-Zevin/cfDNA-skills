@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Cancer Monitoring"
+  short_description: "Plan MRD, recurrence, and treatment monitoring"
+  default_prompt: "Use $cfdna-cancer-monitoring to build a longitudinal cfDNA MRD or treatment-monitoring route."

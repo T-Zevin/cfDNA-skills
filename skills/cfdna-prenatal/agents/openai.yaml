@@ -1,0 +1,4 @@
+interface:
+  display_name: "cfDNA Prenatal"
+  short_description: "Design maternal plasma and fetal cfDNA workflows"
+  default_prompt: "Use $cfdna-prenatal to select a prenatal cfDNA research route and specify sampling, assay, sequencing, and analysis."

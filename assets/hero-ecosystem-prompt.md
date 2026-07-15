@@ -1,0 +1,5 @@
+# Hero generation prompt
+
+Create a premium wide GitHub repository hero image for an open-source scientific AI project named **“cfDNA Skills”**. Exact subtitle: **“From samples to reproducible cfDNA results”**. Use a sophisticated dark navy-to-teal scientific background, crisp editorial typography, and a clean left-to-right visual story: a blood tube and circulating DNA fragments flow into a luminous central routing hub, then branch into six clearly distinct but unlabeled scientific pathways representing cancer screening, cancer profiling, longitudinal monitoring, transplantation, prenatal research, and tissue-of-origin biology. Add restrained molecular motifs, sequencing reads, chromatin/nucleosome shapes, a time-series trace, and organ silhouettes. Make the composition elegant, credible, high-impact, and spacious enough for a GitHub README. Avoid logos, product mockups, excessive labels, tiny text, watermarks, gradients that reduce readability, and stock-photo styling. 5:2 landscape ratio.
+
+Generated with OpenAI image generation for the cfDNA Skills repository.
