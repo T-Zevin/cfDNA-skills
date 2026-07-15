@@ -143,7 +143,7 @@ class ReplayTests(unittest.TestCase):
 class RenderingTests(unittest.TestCase):
     def test_render_artifact(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            destination = Path(directory) / "brief.html"
+            destination = Path(directory) / "brief.md"
             result = run(
                 "skills/_shared/scripts/render_artifact.py",
                 "examples/inputs/discovery-hcc.json",
@@ -151,9 +151,43 @@ class RenderingTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             output = destination.read_text(encoding="utf-8")
-            self.assertIn("cfDNA SKILLS", output)
+            self.assertIn("cfDNA Skills", output)
             self.assertIn("DISCOVERY BRIEF", output)
             self.assertIn("50 HCC cases", output)
+            self.assertIn("| Route ID | screening-fragmentomics-wgs |", output)
+
+    def test_renderer_requires_markdown_destination(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "brief.html"
+            result = run(
+                "skills/_shared/scripts/render_artifact.py",
+                "examples/inputs/discovery-hcc.json",
+                str(destination),
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(".md extension", result.stderr)
+
+    def test_published_examples_are_markdown(self) -> None:
+        output_directory = ROOT / "examples" / "outputs"
+        pairs = {
+            "discovery-hcc.json": "discovery-brief.md",
+            "screening-fragmentomics.json": "screening-execution-pack.md",
+            "replay-wps.json": "replay-report.md",
+        }
+        self.assertEqual({path.name for path in output_directory.iterdir()}, set(pairs.values()))
+        with tempfile.TemporaryDirectory() as directory:
+            for input_name, output_name in pairs.items():
+                generated = Path(directory) / output_name
+                result = run(
+                    "skills/_shared/scripts/render_artifact.py",
+                    f"examples/inputs/{input_name}",
+                    str(generated),
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(
+                    generated.read_text(encoding="utf-8"),
+                    (output_directory / output_name).read_text(encoding="utf-8"),
+                )
 
 
 class EvaluationTests(unittest.TestCase):

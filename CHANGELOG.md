@@ -2,6 +2,11 @@
 
 All notable changes to cfDNA Skills are recorded here.
 
+## 0.2.1 — 2026-07-16
+
+- Replaced repository HTML examples with GitHub-native Markdown reports.
+- Updated the artifact renderer, documentation, and tests for Markdown output.
+
 ## 0.2.0 — 2026-07-15
 
 - Rebuilt the project as one discovery entry point, one replay engine, and six application skills.

@@ -166,17 +166,17 @@ python skills/cfdna-discovery/scripts/inspect_alignment.py sample.bam
 # Inventory paper-code artifacts, environments, licenses, and checksums
 python skills/cfdna-replay/scripts/inventory_repository.py paper-code --format markdown
 
-# Render a structured output as standalone HTML
-python skills/_shared/scripts/render_artifact.py input.json output.html
+# Render a structured output as GitHub-ready Markdown
+python skills/_shared/scripts/render_artifact.py input.json output.md
 ```
 
 ## Examples
 
 | Artifact | Scenario | View |
 |---|---|---|
-| Discovery Brief | 50 HCC cases, 50 controls, 5× WGS | [HTML](examples/outputs/discovery-brief.html) · [JSON](examples/inputs/discovery-hcc.json) |
-| cfDNA Execution Pack | Fragmentomics screening route | [HTML](examples/outputs/screening-execution-pack.html) · [JSON](examples/inputs/screening-fragmentomics.json) |
-| Replay Report | WPS and end-motif reconstruction | [HTML](examples/outputs/replay-report.html) · [JSON](examples/inputs/replay-wps.json) |
+| Discovery Brief | 50 HCC cases, 50 controls, 5× WGS | [Markdown](examples/outputs/discovery-brief.md) · [JSON](examples/inputs/discovery-hcc.json) |
+| cfDNA Execution Pack | Fragmentomics screening route | [Markdown](examples/outputs/screening-execution-pack.md) · [JSON](examples/inputs/screening-fragmentomics.json) |
+| Replay Report | WPS and end-motif reconstruction | [Markdown](examples/outputs/replay-report.md) · [JSON](examples/inputs/replay-wps.json) |
 
 ## Repository map
 

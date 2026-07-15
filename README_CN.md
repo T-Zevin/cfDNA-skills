@@ -152,17 +152,17 @@ python skills/cfdna-discovery/scripts/inspect_alignment.py sample.bam
 # 清点论文代码、环境、许可和校验值
 python skills/cfdna-replay/scripts/inventory_repository.py paper-code --format markdown
 
-# 把结构化成果渲染成独立 HTML
-python skills/_shared/scripts/render_artifact.py input.json output.html
+# 把结构化成果渲染成 GitHub 可直接阅读的 Markdown
+python skills/_shared/scripts/render_artifact.py input.json output.md
 ```
 
 ## 示例成果
 
 | 成果 | 场景 | 查看 |
 |---|---|---|
-| Discovery Brief | 50例肝癌、50例健康、5× WGS | [HTML](examples/outputs/discovery-brief.html) · [JSON](examples/inputs/discovery-hcc.json) |
-| cfDNA Execution Pack | 片段组学早筛路线 | [HTML](examples/outputs/screening-execution-pack.html) · [JSON](examples/inputs/screening-fragmentomics.json) |
-| Replay Report | WPS 与末端基序复现 | [HTML](examples/outputs/replay-report.html) · [JSON](examples/inputs/replay-wps.json) |
+| Discovery Brief | 50例肝癌、50例健康、5× WGS | [Markdown](examples/outputs/discovery-brief.md) · [JSON](examples/inputs/discovery-hcc.json) |
+| cfDNA Execution Pack | 片段组学早筛路线 | [Markdown](examples/outputs/screening-execution-pack.md) · [JSON](examples/inputs/screening-fragmentomics.json) |
+| Replay Report | WPS 与末端基序复现 | [Markdown](examples/outputs/replay-report.md) · [JSON](examples/inputs/replay-wps.json) |
 
 ## 仓库结构
 
