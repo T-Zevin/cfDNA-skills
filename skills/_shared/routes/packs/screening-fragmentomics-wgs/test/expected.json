@@ -1,0 +1,17 @@
+{
+  "samples": 2,
+  "mates": 4,
+  "total_reads": 12,
+  "total_bases": 240,
+  "aggregate_q30_pct": 83.333,
+  "required_outputs": [
+    "qc/fastq_qc.tsv",
+    "qc/fastq_qc.json",
+    "figures/per-cycle-mean-quality.svg",
+    "figures/read-summary.svg",
+    "reports/QC-report.md",
+    "manuscript/Methods.md",
+    "manuscript/Results.md",
+    "provenance/run-manifest.json"
+  ]
+}

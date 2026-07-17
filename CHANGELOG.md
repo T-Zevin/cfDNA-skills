@@ -2,6 +2,16 @@
 
 All notable changes to cfDNA Skills are recorded here.
 
+## 0.3.0 — 2026-07-17
+
+- Introduced the three-layer Route Pack standard: study design, Protocol Profile, and executable workflow.
+- Mapped all 19 routes onto eight reusable workflow archetypes and seven user entry states.
+- Added the first executable `screening-fragmentomics-wgs` pack with a locked study/laboratory profile, deterministic FASTQ QC, SVG figures, manuscript text, and SHA-256 provenance.
+- Added a Nextflow workflow definition for fastp, BWA-MEM2, samtools/mosdepth, FinaleToolkit fragment length, DELFI, end motifs, optional WPS, and MultiQC.
+- Added `run_route.py` for route discovery, preflight, and execution.
+- Added cfDNA Bench with 19 route-specific scenarios, a 100-point rubric, and a paired general-AI versus Skills versus executable-Route-Pack protocol.
+- Expanded repository validation, tests, architecture documentation, contribution guidance, and bilingual README content.
+
 ## 0.2.1 — 2026-07-16
 
 - Replaced repository HTML examples with GitHub-native Markdown reports.

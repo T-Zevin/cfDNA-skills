@@ -1,0 +1,3 @@
+sample_id,participant_id,group,batch,fastq_r1,fastq_r2
+case01,participant-case01,case,batch-a,case_R1.fastq,case_R2.fastq
+control01,participant-control01,control,batch-a,control_R1.fastq,control_R2.fastq

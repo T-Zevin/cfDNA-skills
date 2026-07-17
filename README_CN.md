@@ -7,18 +7,22 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-0B7285.svg" alt="Apache-2.0 License"></a>
   <img src="https://img.shields.io/badge/AI%20Skills-8-6F42C1.svg" alt="Eight AI Skills">
   <img src="https://img.shields.io/badge/Canonical%20Routes-19-2357A6.svg" alt="19 canonical routes">
+  <img src="https://img.shields.io/badge/Workflow%20Archetypes-8-0F766E.svg" alt="Eight workflow archetypes">
+  <img src="https://img.shields.io/badge/Executable%20Route-FASTQ%20QC-D97706.svg" alt="Executable FASTQ QC Route Pack">
   <a href="literature/README.md"><img src="https://img.shields.io/badge/Literature%20Atlas-76%20reviewed-167D8D.svg" alt="76 reviewed literature records"></a>
 </p>
 
 <p align="center">
   <strong>面向 cfDNA 研究的应用型 AI Skill 生态。</strong><br>
-  从问题、样本、数据或论文出发，得到明确的研究路线、可执行方案或可审计复现。
+  Ask → Design → Protocol → Run → Report，从想法、样本、FASTQ/BAM、特征表、公开数据或论文进入。
 </p>
 
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="#一个入口八个-skill">Skills</a> ·
   <a href="#19-条标准路线">Routes</a> ·
+  <a href="#cfdna-flow">cfDNA Flow</a> ·
+  <a href="#cfdna-bench">cfDNA Bench</a> ·
   <a href="#evidence-atlas">Evidence Atlas</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="CONTRIBUTING.md">参与共建</a>
@@ -63,17 +67,23 @@ flowchart LR
 
 ## 统一工作方式
 
-每个领域 Skill 都支持三种入口：
+用户直接从自己现有的材料进入：
 
-- **Plan**：实验前完成采血、处理、检测、测序、生信和验证设计。
-- **Run**：已有样本或数据，检查后形成可执行分析方案。
-- **Replay**：先在公开数据或本地数据上复现经典方法，再进入新研究。
+- 只有研究想法；
+- 已有全血、血浆、cfDNA 或文库；
+- 已有 paired FASTQ；
+- 已有 BAM/CRAM；
+- 已有特征表；
+- 从公开数据开始；
+- 从论文或方法复现开始。
 
-整个系统形成三类标准成果：
+选定路线后，按自由度逐层下降的三部分推进：
 
-1. **Discovery Brief**：路线选择、关键假设、就绪关卡和精确交接指令。
-2. **cfDNA Execution Pack**：从样本到结果的 protocol、pipeline、检查点、验证设计和交付物。
-3. **Replay Report**：论文到实现的重建、检查点阶梯、等价性评估与结果记录。
+1. **研究设计**：临床问题、目标人群、对照、时间点、批次和验证队列，可根据用户资源灵活设计。
+2. **Protocol Profile**：固定采血、血浆处理、提取、建库、测序和允许的偏差。
+3. **可执行 workflow**：固定输入、软件版本、参考文件、命令、检查点、图表、论文文字和运行记录。
+
+Agent 负责沟通与路线选择，Route Pack 负责把实验和分析稳定下来。
 
 ## 19 条标准路线
 
@@ -88,13 +98,53 @@ flowchart LR
 | 产前研究 | 非整倍体、胎儿浓度、单基因病产前研究 |
 | 组织来源 | 核小体/WPS、甲基化去卷积、cfChIP/细胞状态推断 |
 
-路线目录位于 [`skills/_shared/routes/catalog.json`](skills/_shared/routes/catalog.json)，可直接检索：
+19 条路线复用 8 类工作流骨架：片段组 WGS、靶向突变、甲基化、混合比例、单倍型、CNV/染色体剂量、富集测序、多模态纵向分析。这样可以形成完整生态，又不需要复制 19 套 pipeline。路线与运行映射分别见 [`catalog.json`](skills/_shared/routes/catalog.json) 和 [`runtime-map.json`](skills/_shared/routes/runtime-map.json)。
 
 ```bash
 python skills/_shared/scripts/query_routes.py --text "early detection"
 python skills/_shared/scripts/query_routes.py --skill cfdna-cancer-monitoring
 python skills/_shared/scripts/query_routes.py --assay low-pass-wgs --format json
+python skills/_shared/scripts/run_route.py list
 ```
+
+## cfDNA Flow
+
+`screening-fragmentomics-wgs` 是第一条完整 Route Pack，也是后续路线的标准样板，已经包含：
+
+- 研究设计问答与 sample manifest；
+- 以 Cristiano 等 2019 年研究为锚点的血浆 cfDNA WGS Protocol Profile；
+- 已通过测试的 paired-FASTQ 原始质控；
+- fastp、BWA-MEM2、samtools/mosdepth、FinaleToolkit 片段长度、DELFI、末端基序、可选 WPS 和 MultiQC 的 Nextflow 定义；
+- QC 表格、SVG 图、Markdown 报告、Methods、Results 和输入 SHA-256 记录。
+
+直接运行仓库自带的小型测试：
+
+```bash
+python skills/_shared/scripts/run_route.py run screening-fragmentomics-wgs \
+  --stage raw-qc \
+  --manifest skills/_shared/routes/packs/screening-fragmentomics-wgs/test/manifest.csv \
+  --outdir results/fragmentomics-smoke
+```
+
+查看路线或检查自己的 sample manifest：
+
+```bash
+python skills/_shared/scripts/run_route.py describe screening-fragmentomics-wgs
+python skills/_shared/scripts/run_route.py preflight screening-fragmentomics-wgs \
+  --stage raw-qc --manifest /path/sample-manifest.csv
+```
+
+每一层都标注成熟度：`specified`、`protocol-locked`、`executable-smoke`、`validated-reference`。社区可以直接把某条路线从“已定义”推进到“完整参考复现”。
+
+## cfDNA Bench
+
+[`cfDNA Bench`](benchmarks/README.md) 为 19 条路线各准备了一个标准场景，覆盖想法、真实样本、FASTQ、BAM/CRAM、特征表、公开数据和论文复现。评测在完全相同模型和工具条件下比较：
+
+1. 不安装 cfDNA Skills 的通用 AI；
+2. 安装 Skills 与 Evidence Atlas 的同一 AI；
+3. 再加入可执行 Route Pack 的同一 AI。
+
+100 分盲评量表覆盖路线选择、研究设计、protocol 忠实度、数据就绪度、pipeline 具体性、执行成功、科学一致性和结果可追溯性。完整方案见 [benchmark protocol](docs/benchmark-protocol.md)。
 
 ## 快速开始
 
@@ -154,6 +204,9 @@ python skills/cfdna-replay/scripts/inventory_repository.py paper-code --format m
 
 # 把结构化成果渲染成 GitHub 可直接阅读的 Markdown
 python skills/_shared/scripts/render_artifact.py input.json output.md
+
+# 列出、查看、预检或运行版本化 Route Pack
+python skills/_shared/scripts/run_route.py list
 ```
 
 ## 示例成果
@@ -172,6 +225,7 @@ python skills/_shared/scripts/render_artifact.py input.json output.md
 | [`literature/`](literature) | 面向人和机器的 cfDNA 文献索引 |
 | [`examples/`](examples) | 三类标准成果示例 |
 | [`evals/`](evals) | 路线选择与领域判断评测案例 |
+| [`benchmarks/`](benchmarks) | 通用 AI、Skills 与可执行 Route Pack 的配对评测 |
 | [`docs/`](docs) | 设计原则、Atlas 字段与路线图 |
 | [`scripts/`](scripts) | 安装、校验与导出工具 |
 | [`tests/`](tests) | 确定性测试与测试数据 |

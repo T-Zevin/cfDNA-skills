@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fragmentomics WGS study intake",
+  "type": "object",
+  "required": [
+    "entry_state",
+    "intended_use",
+    "population",
+    "groups",
+    "biospecimen",
+    "available_material"
+  ],
+  "properties": {
+    "entry_state": {
+      "enum": ["idea", "specimens", "fastq", "bam-cram", "feature-table", "public-data", "paper-replay"]
+    },
+    "intended_use": {"type": "string"},
+    "population": {"type": "string"},
+    "groups": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["name", "definition", "planned_n"],
+        "properties": {
+          "name": {"type": "string"},
+          "definition": {"type": "string"},
+          "planned_n": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "biospecimen": {"enum": ["plasma", "serum", "other"]},
+    "available_material": {
+      "type": "array",
+      "items": {"enum": ["whole-blood", "plasma", "extracted-cfdna", "fastq", "bam", "cram", "feature-table", "public-accession", "paper"]}
+    },
+    "collection_tube": {"type": ["string", "null"]},
+    "processing_window_hours": {"type": ["number", "null"], "minimum": 0},
+    "plasma_volume_ml": {"type": ["number", "null"], "minimum": 0},
+    "library_protocol": {"type": ["string", "null"]},
+    "sequencing_layout": {"enum": ["paired-end", "single-end", "unknown"]},
+    "read_length": {"type": ["integer", "null"], "minimum": 1},
+    "planned_depth_x": {"type": ["number", "null"], "minimum": 0},
+    "reference_build": {"enum": ["GRCh37", "GRCh38", "unknown"]},
+    "batch_variables": {"type": "array", "items": {"type": "string"}},
+    "primary_endpoint": {"type": ["string", "null"]},
+    "validation_cohort": {"type": ["string", "null"]},
+    "budget_notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

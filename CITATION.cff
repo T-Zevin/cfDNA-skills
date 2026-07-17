@@ -4,8 +4,8 @@ title: "cfDNA Skills: an application-first AI skill ecosystem for cfDNA research
 type: software
 authors:
   - name: "T-Zevin"
-version: "0.2.1"
-date-released: 2026-07-16
+version: "0.3.0"
+date-released: 2026-07-17
 url: "https://github.com/T-Zevin/cfDNA-skills"
 repository-code: "https://github.com/T-Zevin/cfDNA-skills"
 license: Apache-2.0

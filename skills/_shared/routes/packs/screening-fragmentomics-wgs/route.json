@@ -1,0 +1,85 @@
+{
+  "id": "screening-fragmentomics-wgs",
+  "version": "0.1.0",
+  "domain_skill": "cfdna-cancer-screening",
+  "name": "Genome-wide fragmentomics screening",
+  "archetype": "fragmentomics-wgs",
+  "maturity": {
+    "design": "protocol-locked",
+    "lab": "protocol-locked",
+    "workflow": "executable-smoke"
+  },
+  "entry_states": [
+    "idea",
+    "specimens",
+    "fastq",
+    "bam-cram",
+    "feature-table",
+    "public-data",
+    "paper-replay"
+  ],
+  "layers": {
+    "design": {
+      "files": [
+        "design/intake.schema.json",
+        "design/study-design.md",
+        "design/sample-manifest.template.csv"
+      ]
+    },
+    "lab": {
+      "files": [
+        "lab/protocol-profile.md",
+        "lab/reagents.tsv",
+        "lab/sequencing-order.md"
+      ]
+    },
+    "workflow": {
+      "files": [
+        "workflow/workflow.md",
+        "workflow/main.nf",
+        "workflow/nextflow.config",
+        "workflow/environment.yml",
+        "workflow/bin/fastq_qc.py"
+      ],
+      "stages": [
+        "raw-fastq-qc",
+        "adapter-trimming",
+        "alignment",
+        "bam-qc",
+        "fragment-length",
+        "regional-fragmentation",
+        "end-motif",
+        "optional-wps",
+        "reporting"
+      ]
+    }
+  },
+  "outputs": [
+    "qc/fastq_qc.tsv",
+    "qc/fastq_qc.json",
+    "figures/per-cycle-mean-quality.svg",
+    "figures/read-summary.svg",
+    "reports/QC-report.md",
+    "manuscript/Methods.md",
+    "manuscript/Results.md",
+    "provenance/run-manifest.json"
+  ],
+  "evidence": [
+    {
+      "role": "anchor-study",
+      "url": "https://doi.org/10.1038/s41586-019-1272-6"
+    },
+    {
+      "role": "original-implementation",
+      "url": "https://github.com/Cancer-Genomics/delfi_scripts"
+    },
+    {
+      "role": "maintained-fragmentomics-toolkit",
+      "url": "https://epifluidlab.github.io/FinaleToolkit/"
+    },
+    {
+      "role": "extraction-kit",
+      "url": "https://www.qiagen.com/us/products/discovery-and-translational-research/dna-rna-purification/dna-purification/cell-free-dna/qiaamp-circulating-nucleic-acid-kit"
+    }
+  ]
+}

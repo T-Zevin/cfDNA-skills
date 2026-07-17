@@ -83,6 +83,61 @@ class AtlasTests(unittest.TestCase):
         self.assertTrue(any(record["id"] == "monitoring-tumor-informed-mrd" for record in records))
 
 
+class RoutePackTests(unittest.TestCase):
+    PACK = ROOT / "skills/_shared/routes/packs/screening-fragmentomics-wgs"
+
+    def test_runtime_map_covers_every_route(self) -> None:
+        catalog = json.loads((ROOT / "skills/_shared/routes/catalog.json").read_text(encoding="utf-8"))
+        runtime = json.loads((ROOT / "skills/_shared/routes/runtime-map.json").read_text(encoding="utf-8"))
+        self.assertEqual({row["id"] for row in catalog}, {row["route_id"] for row in runtime["routes"]})
+        self.assertEqual(len(runtime["archetypes"]), 8)
+
+    def test_benchmark_suite_validates(self) -> None:
+        result = run("skills/_shared/scripts/validate_benchmarks.py")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_route_runner_lists_flagship(self) -> None:
+        result = run("skills/_shared/scripts/run_route.py", "list", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        routes = json.loads(result.stdout)
+        flagship = next(row for row in routes if row["route_id"] == "screening-fragmentomics-wgs")
+        self.assertEqual(flagship["maturity"], "executable-smoke")
+
+    def test_raw_qc_route_is_deterministic(self) -> None:
+        manifest = self.PACK / "test/manifest.csv"
+        expected = json.loads((self.PACK / "test/expected.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
+            for destination in (first, second):
+                result = run(
+                    "skills/_shared/scripts/run_route.py",
+                    "run",
+                    "screening-fragmentomics-wgs",
+                    "--stage",
+                    "raw-qc",
+                    "--manifest",
+                    str(manifest),
+                    "--outdir",
+                    destination,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+            for relative in expected["required_outputs"]:
+                first_file = Path(first) / relative
+                second_file = Path(second) / relative
+                self.assertTrue(first_file.is_file(), relative)
+                self.assertEqual(first_file.read_bytes(), second_file.read_bytes(), relative)
+            metrics = json.loads((Path(first) / "qc/fastq_qc.json").read_text(encoding="utf-8"))["samples"]
+            self.assertEqual(len(metrics), expected["mates"])
+            self.assertEqual(sum(row["reads"] for row in metrics), expected["total_reads"])
+            self.assertEqual(sum(row["bases"] for row in metrics), expected["total_bases"])
+            weighted_q30 = sum(row["q30_pct"] * row["bases"] for row in metrics) / expected["total_bases"]
+            self.assertAlmostEqual(weighted_q30, expected["aggregate_q30_pct"], places=2)
+
+    def test_full_workflow_contains_core_fragmentomics(self) -> None:
+        workflow = (self.PACK / "workflow/main.nf").read_text(encoding="utf-8")
+        for command in ("finaletoolkit frag-length-bins", "finaletoolkit delfi", "finaletoolkit end-motifs", "finaletoolkit wps"):
+            self.assertIn(command, workflow)
+
+
 class DiscoveryInspectionTests(unittest.TestCase):
     def test_confounded_manifest_is_rejected(self) -> None:
         result = run(

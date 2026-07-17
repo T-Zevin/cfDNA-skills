@@ -29,6 +29,23 @@ python ../_shared/scripts/query_atlas.py datasets --disease cancer
 9. Build discovery, internal validation, and independent validation as separate partitions. Keep all participant-linked samples within one partition and fit learned preprocessing only on training data.
 10. Deliver the [cfDNA Execution Pack](../_shared/assets/execution-pack-template.md).
 
+## Executable fragmentomics route
+
+When the selected route is `screening-fragmentomics-wgs`, load the full versioned pack at `../_shared/routes/packs/screening-fragmentomics-wgs/route.json` instead of drafting a new protocol from memory.
+
+For FASTQ input, validate and launch the tested raw-QC stage:
+
+```bash
+python ../_shared/scripts/run_route.py preflight screening-fragmentomics-wgs \
+  --stage raw-qc --manifest /path/sample-manifest.csv
+python ../_shared/scripts/run_route.py run screening-fragmentomics-wgs \
+  --stage raw-qc --manifest /path/sample-manifest.csv --outdir results
+```
+
+The completed run must contain the contracted QC tables, SVG figures, Markdown report, Methods, Results, and provenance. Next, preflight the full Nextflow workflow and its locked reference bundle. Do not claim that alignment, DELFI, end-motif, or WPS stages ran unless their output files and logs exist.
+
+For an idea or specimen entry state, use the pack's `design/` and `lab/` profiles. For a compatible public dataset, use `cfdna-replay` but retain this pack's computational definition and checkpoint contract.
+
 ## Screening-specific gates
 
 - Controls must represent the intended clinical comparison, not only conveniently selected healthy participants.

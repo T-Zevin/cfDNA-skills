@@ -1,0 +1,34 @@
+{
+  "version": "2.0",
+  "archetypes": [
+    {"id": "fragmentomics-wgs", "description": "Paired-end WGS QC, alignment, fragment construction, regional fragmentation, end motifs, and nucleosome features"},
+    {"id": "targeted-variant", "description": "UMI-aware targeted variant profiling and longitudinal molecular tracking"},
+    {"id": "methylation", "description": "Targeted or genome-wide methylation feature extraction, classification, and deconvolution"},
+    {"id": "mixture-fraction", "description": "Donor, fetal, or other source-fraction inference from informative genomic loci"},
+    {"id": "haplotype", "description": "SNP and haplotype-aware prenatal or familial inference"},
+    {"id": "cnv-dosage", "description": "Genome-wide copy-number, chromosome dosage, and tumor-fraction analysis"},
+    {"id": "enrichment-sequencing", "description": "cfChIP or other enrichment-assay QC and signal quantification"},
+    {"id": "multimodal-longitudinal", "description": "Predeclared feature integration and repeated-measures reporting"}
+  ],
+  "routes": [
+    {"route_id": "screening-fragmentomics-wgs", "archetype": "fragmentomics-wgs", "pack_path": "packs/screening-fragmentomics-wgs", "maturity": "executable-smoke"},
+    {"route_id": "screening-targeted-methylation", "archetype": "methylation", "maturity": "specified"},
+    {"route_id": "screening-multimodal", "archetype": "multimodal-longitudinal", "maturity": "specified"},
+    {"route_id": "profiling-targeted-mutation", "archetype": "targeted-variant", "maturity": "specified"},
+    {"route_id": "profiling-cnv-tumor-fraction", "archetype": "cnv-dosage", "maturity": "specified"},
+    {"route_id": "profiling-methylation-classification", "archetype": "methylation", "maturity": "specified"},
+    {"route_id": "monitoring-tumor-informed-mrd", "archetype": "targeted-variant", "maturity": "specified"},
+    {"route_id": "monitoring-tumor-naive-panel", "archetype": "targeted-variant", "maturity": "specified"},
+    {"route_id": "monitoring-longitudinal-burden", "archetype": "multimodal-longitudinal", "maturity": "specified"},
+    {"route_id": "transplant-kidney-ddcfdna", "archetype": "mixture-fraction", "maturity": "specified"},
+    {"route_id": "transplant-heart-ddcfdna", "archetype": "mixture-fraction", "maturity": "specified"},
+    {"route_id": "transplant-lung-ddcfdna", "archetype": "mixture-fraction", "maturity": "specified"},
+    {"route_id": "transplant-liver-ddcfdna", "archetype": "mixture-fraction", "maturity": "specified"},
+    {"route_id": "prenatal-lowpass-wgs", "archetype": "cnv-dosage", "maturity": "specified"},
+    {"route_id": "prenatal-snp-based", "archetype": "haplotype", "maturity": "specified"},
+    {"route_id": "prenatal-monogenic", "archetype": "haplotype", "maturity": "specified"},
+    {"route_id": "origin-methylation-deconvolution", "archetype": "methylation", "maturity": "specified"},
+    {"route_id": "origin-nucleosome-wps", "archetype": "fragmentomics-wgs", "maturity": "specified"},
+    {"route_id": "origin-cfchip", "archetype": "enrichment-sequencing", "maturity": "specified"}
+  ]
+}

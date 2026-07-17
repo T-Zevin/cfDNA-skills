@@ -28,7 +28,13 @@ A route belongs under one of the six application skills and follows [`route-pack
 - control and validation architecture;
 - primary literature and compatible public datasets.
 
+For an executable contribution, add a versioned directory under `skills/_shared/routes/packs/<route-id>/`, register it in [`runtime-map.json`](skills/_shared/routes/runtime-map.json), and include the three layers, an output contract, miniature test inputs, and expected outputs. Use [`screening-fragmentomics-wgs`](skills/_shared/routes/packs/screening-fragmentomics-wgs) as the reference layout.
+
 Update [`catalog.json`](skills/_shared/routes/catalog.json), the relevant domain `references/routes.md`, and at least one eval case. Propose a new top-level skill only when the work represents a durable application domain rather than a single assay or algorithm.
+
+## Add a benchmark scenario
+
+Add or improve a record in [`benchmarks/scenarios.jsonl`](benchmarks/scenarios.jsonl), preserve route and entry-state coverage, and run `python skills/_shared/scripts/validate_benchmarks.py`. New executable packs should add an objective execution or reference-concordance endpoint to the paired [benchmark protocol](docs/benchmark-protocol.md).
 
 ## Add a replay checkpoint
 

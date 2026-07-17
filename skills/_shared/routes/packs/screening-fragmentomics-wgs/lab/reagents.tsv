@@ -1,0 +1,12 @@
+stage	component	anchor_product_or_specification	identifier	record_in_manifest
+collection	Rapid-processing tube	K2EDTA blood-collection tube	local catalog and lot	yes
+collection	Stabilization tube branch	Streck Cell-Free DNA BCT as reported in the anchor study	current selected catalog, manual revision, and lot	yes
+plasma	Low-binding storage	DNA LoBind tubes	current selected catalog and lot	yes
+extraction	cfDNA extraction	QIAamp Circulating Nucleic Acid Kit	QIAGEN 55114 or selected pack size; record current manual revision	yes
+extraction	Negative control	Molecular-grade blank processed with each declared batch	local SOP identifier	yes
+input-qc	Fragment assessment	Agilent 2100 Bioanalyzer in the anchor study	instrument, assay kit, and lot	yes
+library	Library preparation	Modified NEBNext DNA Library Prep workflow in the anchor study	exact kit and protocol revision for replay	yes
+library	Cleanup	AMPure XP beads in the anchor study	catalog and lot	yes
+library	Indexes	Dual-index adapters in the anchor study	index plate identity and sequences	yes
+library	Amplification	Phusion Hot Start polymerase in the anchor study	catalog, lot, and cycle count	yes
+sequencing	Platform	Illumina paired-end sequencing	instrument model, flow cell, run ID	yes

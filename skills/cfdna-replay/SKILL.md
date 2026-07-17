@@ -26,6 +26,8 @@ python ../_shared/scripts/query_atlas.py literature --text "paper title, DOI, or
 
 Record the matching domain Skill and route ID. Load that domain Skill's `references/routes.md` when route-specific specimen, assay, or pipeline details are needed.
 
+Read `../_shared/routes/runtime-map.json`. When a matching versioned Route Pack exists, reuse its workflow for local and public inputs rather than rebuilding the analysis. Record the Route Pack version, paper-specific overrides, and maturity level.
+
 ### 3. Inventory artifacts
 
 Collect the paper, supplement, protocol, kit manual, data record, code revision, environment, reference genome, annotations, masks, sample mapping, exclusions, feature definitions, and source data. Run `scripts/inventory_repository.py` on a local code repository.
@@ -53,6 +55,16 @@ Validate the smallest intermediates before regenerating the final figure or mode
 6. final table/figure/metric.
 
 Stop at the earliest failed gate and identify the exact discrepancy.
+
+For the executable fragmentomics pack, begin with:
+
+```bash
+python ../_shared/scripts/run_route.py describe screening-fragmentomics-wgs
+python ../_shared/scripts/run_route.py preflight screening-fragmentomics-wgs \
+  --stage raw-qc --manifest /path/sample-manifest.csv
+```
+
+Use the full-workflow branch only after the reference genome, chromosome sizes, DELFI bins, optional WPS regions, and workflow environment pass preflight.
 
 ### 6. Grade the result
 

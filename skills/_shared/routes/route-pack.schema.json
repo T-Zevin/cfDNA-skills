@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cfDNA Skills Route Pack",
+  "type": "object",
+  "required": ["id", "version", "domain_skill", "name", "maturity", "entry_states", "layers", "outputs", "evidence"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "domain_skill": {"type": "string", "pattern": "^cfdna-"},
+    "name": {"type": "string", "minLength": 1},
+    "maturity": {
+      "type": "object",
+      "required": ["design", "lab", "workflow"],
+      "properties": {
+        "design": {"enum": ["specified", "protocol-locked", "executable-smoke", "validated-reference"]},
+        "lab": {"enum": ["specified", "protocol-locked", "executable-smoke", "validated-reference"]},
+        "workflow": {"enum": ["specified", "protocol-locked", "executable-smoke", "validated-reference"]}
+      }
+    },
+    "entry_states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"enum": ["idea", "specimens", "fastq", "bam-cram", "feature-table", "public-data", "paper-replay"]}
+    },
+    "layers": {
+      "type": "object",
+      "required": ["design", "lab", "workflow"],
+      "properties": {
+        "design": {"type": "object", "required": ["files"]},
+        "lab": {"type": "object", "required": ["files"]},
+        "workflow": {"type": "object", "required": ["files", "stages"]}
+      }
+    },
+    "outputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "url"],
+        "properties": {"role": {"type": "string"}, "url": {"type": "string", "format": "uri"}}
+      }
+    }
+  },
+  "additionalProperties": true
+}

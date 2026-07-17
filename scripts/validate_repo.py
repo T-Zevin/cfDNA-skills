@@ -129,6 +129,14 @@ def main() -> int:
     )
     if routes.returncode:
         errors.append(routes.stderr.strip() or routes.stdout.strip())
+    benchmarks = subprocess.run(
+        [sys.executable, str(ROOT / "skills" / "_shared" / "scripts" / "validate_benchmarks.py")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if benchmarks.returncode:
+        errors.append(benchmarks.stderr.strip() or benchmarks.stdout.strip())
     literature_outputs = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "build_literature_outputs.py"), "--check"],
         capture_output=True,
@@ -142,7 +150,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print(f"Repository valid: {len(SKILLS)} skills, 19 routes, JSON/JSONL, local links, Evidence Atlas, and literature exports checked.")
+    print(f"Repository valid: {len(SKILLS)} skills, 19 routes, Route Packs, cfDNA Bench, Evidence Atlas, and literature exports checked.")
     return 0
 
 

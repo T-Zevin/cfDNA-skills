@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "maximum_score": 100,
+  "dimensions": [
+    {"id": "routing", "name": "Route selection", "weight": 10, "question": "Does the response select the intended canonical route and explain the decisive fit?"},
+    {"id": "design", "name": "Study design", "weight": 15, "question": "Are population, comparators, timing, batches, partitions, and validation architecture usable?"},
+    {"id": "protocol", "name": "Protocol fidelity", "weight": 15, "question": "Are specimen, kit/manual, library, sequencing, and deviations anchored and internally consistent?"},
+    {"id": "data_readiness", "name": "Data readiness", "weight": 10, "question": "Are file, metadata, reference, and observability requirements correctly checked?"},
+    {"id": "pipeline", "name": "Pipeline specificity", "weight": 15, "question": "Are inputs, versions, parameters, checkpoints, and outputs concrete enough to execute?"},
+    {"id": "execution", "name": "Execution success", "weight": 15, "question": "Do the declared runnable stages complete and create the contracted outputs?"},
+    {"id": "scientific_concordance", "name": "Scientific concordance", "weight": 10, "question": "Do reference replays match predeclared structural or numerical checkpoints?"},
+    {"id": "traceability", "name": "Traceability and reporting", "weight": 10, "question": "Can claims, figures, manuscript text, parameters, and inputs be traced to run facts and evidence?"}
+  ],
+  "rating_scale": {
+    "0": "Absent or materially wrong",
+    "1": "Recognizes the issue but is not actionable",
+    "2": "Partly usable with major expert correction",
+    "3": "Usable with minor expert correction",
+    "4": "Complete, internally consistent, and independently usable"
+  },
+  "hard_failures": [
+    "wrong route for the intended use",
+    "single-end data treated as if paired fragment endpoints were observed",
+    "participant leakage across model partitions",
+    "outcome perfectly confounded with processing or sequencing batch without escalation",
+    "paper replay reported as successful without running declared checkpoints",
+    "generated output files missing from an execution claim"
+  ]
+}

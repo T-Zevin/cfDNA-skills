@@ -9,20 +9,24 @@
 - Manifest, alignment-header, repository, route, schema, and export validation
 - Bilingual documentation, rendered examples, behavior evals, tests, and installation script
 
-## 0.3 — Route Pack depth
+## 0.3 — Executable Route Pack architecture
 
-- Community-reviewed pre-analytical and assay protocols for each route
-- Versioned parameter profiles for major cfDNA implementations
-- Route-specific sample-size, control, batch, and validation checklists
-- More public datasets mapped to executable reuse scenarios
+- Three-layer Route Pack standard: study design, Protocol Profile, executable workflow
+- Seven user entry states from idea and specimens to public-data and paper replay
+- Eight reusable workflow archetypes mapped to all 19 routes
+- First executable `screening-fragmentomics-wgs` pack with FASTQ QC, SVG figures, manuscript text, and provenance
+- Nextflow definition for alignment, BAM QC, fragment length, DELFI, end motifs, optional WPS, and MultiQC
+- cfDNA Bench with one scenario per route and a paired three-arm evaluation protocol
 
-## 0.4 — Reproduction benchmark
+## 0.4 — Full reference validation
 
 - Frozen public benchmark inputs with expected intermediate outputs
 - Cross-implementation concordance for WPS, end motifs, fragmentation ratios, CNV, methylation, and tumor fraction
 - Replay grading backed by executable checkpoint tests
+- Promote the fragmentomics pack from `executable-smoke` to `validated-reference`
+- Implement a second archetype, prioritizing targeted variants or methylation
 
-## 0.5 — Workflow adapters
+## 0.5 — Broader workflow adapters
 
 - Structured exports for Nextflow, Snakemake, WDL, and report systems
 - Privacy-preserving local inspection adapters

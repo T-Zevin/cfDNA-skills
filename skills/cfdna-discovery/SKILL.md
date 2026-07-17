@@ -11,13 +11,17 @@ Read [evidence-policy.md](../_shared/core/evidence-policy.md), [terminology.md](
 
 ## Discover the route
 
-### 1. Establish the entry mode
+### 1. Establish the entry state
 
-Classify the request as:
+Classify the user's actual starting point before asking for new material:
 
-- **Plan** — no samples or experiment yet;
-- **Run** — specimens or local data already exist;
-- **Replay** — the user wants a public-data or paper-based reference analysis.
+- `idea` — no samples or experiment yet;
+- `specimens` — whole blood, plasma, extracted cfDNA, or libraries exist;
+- `fastq` — raw reads exist;
+- `bam-cram` — aligned reads exist;
+- `feature-table` — derived measurements exist;
+- `public-data` — the study begins with an accession or redistributable dataset;
+- `paper-replay` — the target is a paper, method, figure, or table.
 
 Inspect available files before asking the user to describe them. Run `scripts/audit_manifest.py` for a manifest and `scripts/inspect_alignment.py` for BAM/CRAM or saved SAM headers.
 
@@ -41,6 +45,8 @@ Use the deterministic catalogs:
 
 ```bash
 python ../_shared/scripts/query_routes.py --text "early detection"
+python ../_shared/scripts/run_route.py list
+python ../_shared/scripts/run_route.py describe screening-fragmentomics-wgs
 python ../_shared/scripts/query_atlas.py literature --text "fragmentomics"
 python ../_shared/scripts/query_atlas.py methods --text "tumor fraction"
 python ../_shared/scripts/query_atlas.py datasets --text "liver cancer"
@@ -62,11 +68,20 @@ Use Atlas records as curated leads and verify consequential details against prim
 
 Choose one primary route. Name an alternative only when a missing fact would change the decision.
 
+Read `../_shared/routes/runtime-map.json` after selecting the route. Report its workflow archetype and maturity. If the route has a `pack_path`, load its `route.json` and hand the user into the most advanced compatible layer:
+
+- idea → study-design contract;
+- specimens → study design plus locked Protocol Profile;
+- FASTQ → raw-QC execution, then full-workflow preflight;
+- BAM/CRAM → alignment readiness, then compatible feature stages;
+- feature table → feature-definition and partition audit;
+- public data or paper → `cfdna-replay` using the same Route Pack implementation.
+
 ### 5. Issue the Discovery Brief
 
 Use [discovery-brief-template.md](../_shared/assets/discovery-brief-template.md). Include:
 
-- entry mode and intended use;
+- entry state and intended use;
 - known specimens/data and decisive unknowns;
 - selected domain Skill and route ID;
 - selection and exclusion reasons;

@@ -7,19 +7,23 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-0B7285.svg" alt="Apache-2.0 License"></a>
   <img src="https://img.shields.io/badge/AI%20Skills-8-6F42C1.svg" alt="Eight AI Skills">
   <img src="https://img.shields.io/badge/Canonical%20Routes-19-2357A6.svg" alt="19 canonical routes">
+  <img src="https://img.shields.io/badge/Workflow%20Archetypes-8-0F766E.svg" alt="Eight workflow archetypes">
+  <img src="https://img.shields.io/badge/Executable%20Route-FASTQ%20QC-D97706.svg" alt="Executable FASTQ QC Route Pack">
   <a href="literature/README.md"><img src="https://img.shields.io/badge/Literature%20Atlas-76%20reviewed-167D8D.svg" alt="76 reviewed literature records"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Pull requests welcome"></a>
 </p>
 
 <p align="center">
   <strong>An application-first AI skill ecosystem for cfDNA research.</strong><br>
-  Start with a question, specimen, dataset, or paper. Leave with a routed study design, an executable analysis plan, or an auditable reproduction.
+  Ask → Design → Protocol → Run → Report, from a question, specimen, FASTQ/BAM, feature table, public dataset, or paper.
 </p>
 
 <p align="center">
   <a href="README_CN.md">中文</a> ·
   <a href="#one-front-door-eight-skills">Skills</a> ·
   <a href="#nineteen-canonical-routes">Routes</a> ·
+  <a href="#cfdna-flow">cfDNA Flow</a> ·
+  <a href="#cfdna-bench">cfDNA Bench</a> ·
   <a href="#evidence-atlas">Evidence Atlas</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -64,17 +68,23 @@ flowchart LR
 
 ## The operating model
 
-Each domain skill supports the same three entry modes:
+Every user enters through the material they actually have:
 
-- **Plan** — design sampling, processing, assay, sequencing, analysis, and validation before data exist.
-- **Run** — inspect existing specimens or files and turn them into an analysis-ready execution plan.
-- **Replay** — reproduce a canonical method on public or local data before extending it to a new study.
+- an idea;
+- stored whole blood, plasma, cfDNA, or a library;
+- paired FASTQ;
+- BAM/CRAM;
+- a feature table;
+- a public accession;
+- a paper or method to replay.
 
-The system produces three reusable artifacts:
+The selected route then moves through three increasingly fixed layers:
 
-1. **Discovery Brief** — the selected route, decisive assumptions, readiness gates, and exact handoff.
-2. **cfDNA Execution Pack** — specimen-to-result protocol, pipeline contract, checkpoints, validation plan, and deliverables.
-3. **Replay Report** — paper-to-implementation reconstruction, checkpoint ladder, equivalence assessment, and results ledger.
+1. **Study design** — the flexible clinical question, population, comparator, timing, batches, and validation architecture.
+2. **Protocol Profile** — versioned collection, plasma processing, extraction, library, sequencing, and recorded deviations.
+3. **Executable workflow** — locked inputs, versions, references, commands, checkpoints, figures, manuscript text, and provenance.
+
+The agent handles the interview and routing. The Route Pack stabilizes the laboratory and computational implementation.
 
 ## Nineteen canonical routes
 
@@ -89,13 +99,53 @@ The public interface stays small while the route catalog carries the domain deta
 | Prenatal | aneuploidy, fetal fraction, and monogenic prenatal research |
 | Tissue origin | nucleosome/WPS, methylation deconvolution, and cfChIP/cell-state inference |
 
-Routes are stored in [`skills/_shared/routes/catalog.json`](skills/_shared/routes/catalog.json) and can be queried deterministically:
+The 19 routes reuse eight workflow archetypes—fragmentomics WGS, targeted variants, methylation, mixture fraction, haplotype, CNV/dosage, enrichment sequencing, and multimodal longitudinal analysis—so the ecosystem can grow without duplicating 19 pipelines. Routes and runtime mappings are stored in [`catalog.json`](skills/_shared/routes/catalog.json) and [`runtime-map.json`](skills/_shared/routes/runtime-map.json).
 
 ```bash
 python skills/_shared/scripts/query_routes.py --text "early detection"
 python skills/_shared/scripts/query_routes.py --skill cfdna-cancer-monitoring
 python skills/_shared/scripts/query_routes.py --assay low-pass-wgs --format json
+python skills/_shared/scripts/run_route.py list
 ```
+
+## cfDNA Flow
+
+`screening-fragmentomics-wgs` is the first complete Route Pack and the reference implementation for the architecture. It includes:
+
+- a study-design interview and sample-manifest contract;
+- a Cristiano et al. 2019-anchored plasma cfDNA WGS Protocol Profile;
+- a tested, dependency-free paired-FASTQ QC run;
+- a Nextflow definition for fastp, BWA-MEM2, samtools/mosdepth, FinaleToolkit fragment length, DELFI, end motifs, optional WPS, and MultiQC;
+- QC tables, SVG figures, Markdown reports, manuscript Methods/Results, and SHA-256 provenance.
+
+Run its bundled smoke test:
+
+```bash
+python skills/_shared/scripts/run_route.py run screening-fragmentomics-wgs \
+  --stage raw-qc \
+  --manifest skills/_shared/routes/packs/screening-fragmentomics-wgs/test/manifest.csv \
+  --outdir results/fragmentomics-smoke
+```
+
+Inspect any route or preflight a real manifest:
+
+```bash
+python skills/_shared/scripts/run_route.py describe screening-fragmentomics-wgs
+python skills/_shared/scripts/run_route.py preflight screening-fragmentomics-wgs \
+  --stage raw-qc --manifest /path/sample-manifest.csv
+```
+
+Route Pack maturity is explicit: `specified`, `protocol-locked`, `executable-smoke`, or `validated-reference`. This makes the next contribution concrete—deepen an existing route from a design contract into a tested reference implementation.
+
+## cfDNA Bench
+
+[`cfDNA Bench`](benchmarks/README.md) contains one versioned scenario for every canonical route and covers every entry state. Its paired three-arm protocol compares:
+
+1. the same general AI without cfDNA Skills;
+2. the same AI with the Skills and Evidence Atlas;
+3. the same AI with Skills plus executable Route Packs.
+
+The 100-point blinded rubric scores routing, study design, protocol fidelity, data readiness, pipeline specificity, execution, scientific concordance, and traceability. See the [benchmark protocol](docs/benchmark-protocol.md).
 
 ## Quick start
 
@@ -168,6 +218,9 @@ python skills/cfdna-replay/scripts/inventory_repository.py paper-code --format m
 
 # Render a structured output as GitHub-ready Markdown
 python skills/_shared/scripts/render_artifact.py input.json output.md
+
+# List, inspect, preflight, or run a versioned Route Pack
+python skills/_shared/scripts/run_route.py list
 ```
 
 ## Examples
@@ -186,13 +239,14 @@ python skills/_shared/scripts/render_artifact.py input.json output.md
 | [`literature/`](literature) | Human- and machine-readable cfDNA literature index |
 | [`examples/`](examples) | Rendered examples of the three standard artifacts |
 | [`evals/`](evals) | Behavioral cases for routing and domain decisions |
+| [`benchmarks/`](benchmarks) | Paired general-AI versus Skill/Route-Pack evaluation suite |
 | [`docs/`](docs) | Design principles, Atlas schema, and roadmap |
 | [`scripts/`](scripts) | Installation, validation, and export builders |
 | [`tests/`](tests) | Deterministic tests and fixtures |
 
 ## Build on it
 
-cfDNA Skills is designed for reuse and remixing. Contributions can add a route pack, replay checkpoint, benchmark case, literature record, public dataset, workflow adapter, translation, or a specialized derivative skill. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+cfDNA Skills is designed for reuse and remixing. Contributions can deepen a Route Pack, add a replay checkpoint, benchmark case, literature record, public dataset, workflow adapter, translation, or a specialized derivative skill. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quality and testing
 
