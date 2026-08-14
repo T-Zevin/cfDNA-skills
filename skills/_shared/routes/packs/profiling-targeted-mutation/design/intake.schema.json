@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UMI-aware targeted cfDNA mutation profiling intake",
+  "type": "object",
+  "required": ["intended_use", "panel_id", "reference_build", "umi_source", "umi_type", "variant_classes", "plasma_samples"],
+  "properties": {
+    "intended_use": {"enum": ["molecular profiling", "therapy selection research", "tumor-naive monitoring research", "MRD research"]},
+    "panel_id": {"type": "string", "minLength": 1},
+    "reference_build": {"enum": ["GRCh38", "GRCh37"]},
+    "umi_source": {"enum": ["read1", "read2", "index-read", "read-name", "unknown"]},
+    "umi_type": {"enum": ["single", "duplex", "unknown"]},
+    "variant_classes": {"type": "array", "minItems": 1, "items": {"enum": ["SNV", "indel", "CNV", "fusion"]}},
+    "plasma_samples": {"type": "integer", "minimum": 1},
+    "paired_wbc_available": {"type": "boolean"},
+    "panel_of_normals_available": {"type": "boolean"},
+    "positive_control_available": {"type": "boolean"},
+    "minimum_molecule_depth": {"type": "integer", "minimum": 1}
+  }
+}

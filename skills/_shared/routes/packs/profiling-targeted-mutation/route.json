@@ -1,0 +1,52 @@
+{
+  "id": "profiling-targeted-mutation",
+  "version": "0.2.0",
+  "domain_skill": "cfdna-cancer-profiling",
+  "name": "UMI-aware targeted cfDNA mutation profiling",
+  "archetype": "targeted-variant",
+  "maturity": {
+    "design": "protocol-locked",
+    "lab": "specified",
+    "workflow": "specified"
+  },
+  "entry_states": ["idea", "specimens", "fastq", "bam-cram", "feature-table", "public-data", "paper-replay"],
+  "layers": {
+    "design": {
+      "files": [
+        "design/intake.schema.json",
+        "design/study-design.md",
+        "design/sample-manifest.template.csv"
+      ]
+    },
+    "lab": {
+      "files": ["lab/protocol-profile.md"]
+    },
+    "workflow": {
+      "files": ["workflow/workflow.md", "workflow/bin/fastq_qc.py"],
+      "stages": [
+        "raw-fastq-qc",
+        "umi-structure-validation",
+        "adapter-trimming",
+        "alignment",
+        "umi-consensus",
+        "molecule-qc",
+        "variant-calling",
+        "pon-and-wbc-filtering",
+        "annotation-and-reporting"
+      ]
+    }
+  },
+  "outputs": [
+    "qc/fastq_qc.tsv",
+    "qc/molecule_qc.tsv",
+    "variants/filtered.vcf.gz",
+    "variants/annotated.tsv",
+    "reports/targeted-variant-report.md",
+    "provenance/run-manifest.json"
+  ],
+  "evidence": [
+    {"role": "UMI-error-suppression", "url": "https://doi.org/10.1073/pnas.1110066108"},
+    {"role": "consensus-toolkit", "url": "https://github.com/fulcrumgenomics/fgbio"},
+    {"role": "cfDNA-reference-pipeline", "url": "https://github.com/mskcc/ACCESS-Pipeline"}
+  ]
+}

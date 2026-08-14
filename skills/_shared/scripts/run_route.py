@@ -31,6 +31,10 @@ def find_route(identifier: str) -> tuple[dict[str, object], Path | None]:
     raise ValueError(f"unknown route: {identifier}")
 
 
+def load_route_pack(pack: Path) -> dict[str, object]:
+    return json.loads((pack / "route.json").read_text(encoding="utf-8"))
+
+
 def manifest_issues(path: Path) -> list[str]:
     issues: list[str] = []
     if not path.is_file():
@@ -75,10 +79,9 @@ def preflight(arguments: argparse.Namespace, pack: Path) -> dict[str, object]:
     issues = manifest_issues(manifest)
     add("sample manifest", not issues, "; ".join(issues) if issues else f"{manifest.name} is ready")
     workflow = pack / "workflow"
-    if arguments.stage == "raw-qc":
-        script = workflow / "bin" / "fastq_qc.py"
-        add("raw-QC implementation", script.is_file(), str(script.relative_to(pack)) if script.is_file() else "missing fastq_qc.py")
-    else:
+    raw_qc = workflow / "bin" / "fastq_qc.py"
+    add("raw-QC implementation", raw_qc.is_file(), str(raw_qc.relative_to(pack)) if raw_qc.is_file() else "missing workflow/bin/fastq_qc.py")
+    if arguments.stage != "raw-qc":
         for executable in ("nextflow", "conda"):
             location = shutil.which(executable)
             add(executable, location is not None, location or f"{executable} not found on PATH")
@@ -95,6 +98,7 @@ def preflight(arguments: argparse.Namespace, pack: Path) -> dict[str, object]:
                 candidate = bundle / relative
                 add(name, candidate.is_file(), relative)
             prefix = bundle / arguments.reference_fasta
+            add("FASTA index", (bundle / f"{arguments.reference_fasta}.fai").is_file(), f"{arguments.reference_fasta}.fai")
             indexes = list(bundle.glob(f"{prefix.name}.*"))
             add("BWA-MEM2 index", len(indexes) >= 3, f"{len(indexes)} index-sidecar candidates")
             if arguments.run_wps:
@@ -160,18 +164,30 @@ def command_run(arguments: argparse.Namespace) -> int:
         print_preflight(report, arguments.json)
         return 2
     workflow = pack / "workflow"
+    route_pack = load_route_pack(pack)
+    raw_command = [
+        sys.executable,
+        str(workflow / "bin" / "fastq_qc.py"),
+        "--manifest",
+        str(arguments.manifest.resolve()),
+        "--outdir",
+        str(arguments.outdir.resolve()),
+        "--q30-threshold",
+        str(arguments.q30_threshold),
+        "--route-id",
+        str(route_pack["id"]),
+        "--route-version",
+        str(route_pack["version"]),
+    ]
+    if arguments.max_reads is not None:
+        raw_command.extend(["--max-reads", str(arguments.max_reads)])
     if arguments.stage == "raw-qc":
-        command = [
-            sys.executable,
-            str(workflow / "bin" / "fastq_qc.py"),
-            "--manifest",
-            str(arguments.manifest.resolve()),
-            "--outdir",
-            str(arguments.outdir.resolve()),
-        ]
-        if arguments.max_reads is not None:
-            command.extend(["--max-reads", str(arguments.max_reads)])
+        completed = subprocess.run(raw_command, check=False)
+        return completed.returncode
     else:
+        raw_completed = subprocess.run(raw_command, check=False)
+        if raw_completed.returncode:
+            return raw_completed.returncode
         command = [
             "nextflow",
             "run",
@@ -211,6 +227,7 @@ def execution_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--delfi-bins", default="delfi.100kb.bed")
     parser.add_argument("--run-wps", action="store_true")
     parser.add_argument("--wps-regions", default="wps-regions.bed")
+    parser.add_argument("--q30-threshold", type=float, default=75.0)
     parser.add_argument("--json", action="store_true")
 
 

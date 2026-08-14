@@ -14,7 +14,7 @@
     {"route_id": "screening-fragmentomics-wgs", "archetype": "fragmentomics-wgs", "pack_path": "packs/screening-fragmentomics-wgs", "maturity": "executable-smoke"},
     {"route_id": "screening-targeted-methylation", "archetype": "methylation", "maturity": "specified"},
     {"route_id": "screening-multimodal", "archetype": "multimodal-longitudinal", "maturity": "specified"},
-    {"route_id": "profiling-targeted-mutation", "archetype": "targeted-variant", "maturity": "specified"},
+    {"route_id": "profiling-targeted-mutation", "archetype": "targeted-variant", "pack_path": "packs/profiling-targeted-mutation", "maturity": "specified"},
     {"route_id": "profiling-cnv-tumor-fraction", "archetype": "cnv-dosage", "maturity": "specified"},
     {"route_id": "profiling-methylation-classification", "archetype": "methylation", "maturity": "specified"},
     {"route_id": "monitoring-tumor-informed-mrd", "archetype": "targeted-variant", "maturity": "specified"},

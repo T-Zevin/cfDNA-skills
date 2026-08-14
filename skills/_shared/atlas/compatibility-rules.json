@@ -63,6 +63,24 @@
     "risk": "technical errors or clonal hematopoiesis may be misclassified as tumor signal"
   },
   {
+    "id": "umi-consensus-observability",
+    "analyses": ["targeted mutation", "MRD", "low-frequency SNV", "low-frequency indel"],
+    "requires": ["library UMI structure", "UMI extraction before destructive trimming", "molecule-family rule", "consensus metrics", "independent-molecule support"],
+    "condition": "UMI source, orientation, tag preservation, family grouping, and consensus/duplex behavior are traceable from FASTQ through final calls",
+    "if_missing": "conditional",
+    "if_violated": "unsupported",
+    "risk": "raw read depth may be mistaken for independent molecular evidence"
+  },
+  {
+    "id": "plasma-wbc-attribution",
+    "analyses": ["targeted mutation", "MRD", "tumor-naive monitoring"],
+    "requires": ["matched WBC or explicit absence rationale", "CHIP/germline decision policy", "plasma and WBC depth", "discordance handling"],
+    "condition": "the report retains plasma/WBC support and explains somatic, germline, CHIP, and indeterminate attribution decisions",
+    "if_missing": "conditional",
+    "if_violated": "unsupported",
+    "risk": "clonal hematopoiesis or germline variation may be misclassified as tumor-derived cfDNA"
+  },
+  {
     "id": "methylation-assay-identity",
     "analyses": ["methylation", "methylation tissue of origin"],
     "requires": ["assay chemistry", "conversion or enrichment QC", "CpG or region coverage", "reference atlas"],

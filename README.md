@@ -110,7 +110,7 @@ python skills/_shared/scripts/run_route.py list
 
 ## cfDNA Flow
 
-`screening-fragmentomics-wgs` is the first complete Route Pack and the reference implementation for the architecture. It includes:
+`screening-fragmentomics-wgs` is the first executable-smoke Route Pack and the reference implementation for the architecture. Its dependency-free raw-FASTQ QC stage is tested in CI; the full Nextflow feature workflow remains a reference-bundle preflight target until it passes declared reference-data checkpoints. It includes:
 
 - a study-design interview and sample-manifest contract;
 - a Cristiano et al. 2019-anchored plasma cfDNA WGS Protocol Profile;
@@ -136,6 +136,8 @@ python skills/_shared/scripts/run_route.py preflight screening-fragmentomics-wgs
 ```
 
 Route Pack maturity is explicit: `specified`, `protocol-locked`, `executable-smoke`, or `validated-reference`. This makes the next contribution concrete—deepen an existing route from a design contract into a tested reference implementation.
+
+`profiling-targeted-mutation` now has a versioned UMI-aware cfDNA Route Pack. It locks the panel/UMI/WBC/PoN design contract and exposes the same raw-FASTQ QC entry stage, while clearly marking consensus calling, low-VAF validation, and annotation as implementation-specific work still requiring fixtures and reference checkpoints.
 
 ## cfDNA Bench
 

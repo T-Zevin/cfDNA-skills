@@ -109,7 +109,7 @@ python skills/_shared/scripts/run_route.py list
 
 ## cfDNA Flow
 
-`screening-fragmentomics-wgs` 是第一条完整 Route Pack，也是后续路线的标准样板，已经包含：
+`screening-fragmentomics-wgs` 是第一条达到 `executable-smoke` 的 Route Pack，也是后续路线的标准样板。其依赖无关的 FASTQ 原始质控已在 CI 中测试；完整 Nextflow 特征流程仍需通过锁定参考包的预检和参考数据检查点后，才能标记为完整参考复现。它已经包含：
 
 - 研究设计问答与 sample manifest；
 - 以 Cristiano 等 2019 年研究为锚点的血浆 cfDNA WGS Protocol Profile；
@@ -135,6 +135,8 @@ python skills/_shared/scripts/run_route.py preflight screening-fragmentomics-wgs
 ```
 
 每一层都标注成熟度：`specified`、`protocol-locked`、`executable-smoke`、`validated-reference`。社区可以直接把某条路线从“已定义”推进到“完整参考复现”。
+
+`profiling-targeted-mutation` 现已提供版本化的 UMI 靶向 cfDNA Route Pack：它锁定 Panel、UMI、WBC/CHIP 和 PoN 的研究设计契约，并开放同一原始 FASTQ 质控入口；共识序列、低频变异检测和注释仍明确标记为需要依据文库结构完成实现和参考检查点验证的阶段。
 
 ## cfDNA Bench
 

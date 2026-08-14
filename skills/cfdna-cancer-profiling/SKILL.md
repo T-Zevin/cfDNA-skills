@@ -27,6 +27,10 @@ python ../_shared/scripts/query_atlas.py methods --text "CNV"
 7. Use matched white-blood-cell or other appropriate control information whenever the selected route depends on somatic mutation attribution.
 8. Establish G0–G6 checkpoints and deliver the [cfDNA Execution Pack](../_shared/assets/execution-pack-template.md).
 
+## Targeted-mutation Route Pack
+
+For `profiling-targeted-mutation`, load the versioned pack at `../_shared/routes/packs/profiling-targeted-mutation/route.json`. Require the panel, reference build, UMI source/read structure, UMI type, reportable variant classes, background-error model, and WBC/CHIP policy before proposing a caller. Use its raw-QC entry stage only to validate FASTQ integrity; do not imply that a caller, PoN, consensus, or annotation stage ran unless the selected implementation produced the contracted files and logs.
+
 ## Profiling-specific gates
 
 - Target/panel content and reportable variant classes are fixed.
