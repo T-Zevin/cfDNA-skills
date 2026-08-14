@@ -1,0 +1,3 @@
+sample_id,participant_id,specimen_type,paired_control_id,collection_timepoint,group,batch,library_id,panel_id,umi_source,umi_type,reference_build,fastq_r1,fastq_r2
+P001_PLASMA,P001,plasma,P001_WBC,baseline,case,batch_01,lib_P001,Panel_v1,read1,single,GRCh38,/data/P001_R1.fastq.gz,/data/P001_R2.fastq.gz
+P001_WBC,P001,buffy_coat,,baseline,matched_control,batch_01,lib_P001_WBC,Panel_v1,read1,single,GRCh38,/data/P001_WBC_R1.fastq.gz,/data/P001_WBC_R2.fastq.gz

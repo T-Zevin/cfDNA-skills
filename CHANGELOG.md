@@ -2,6 +2,14 @@
 
 All notable changes to cfDNA Skills are recorded here.
 
+## 0.3.1 — 2026-08-14
+
+- Added a versioned UMI-aware targeted cfDNA mutation Route Pack with explicit panel, UMI, WBC/CHIP, panel-of-normals, molecule-depth, and low-frequency-variant reporting contracts.
+- Added UMI-consensus observability and plasma/WBC attribution compatibility rules.
+- Strengthened deterministic raw FASTQ QC with mate-name concordance, ambiguous-base TSV output, configurable Q30 gate, and route-specific provenance.
+- Made full Route Pack execution run raw FASTQ QC before Nextflow and require the reference FASTA index during preflight.
+- Clarified that `executable-smoke` is not a validated-reference full workflow claim.
+
 ## 0.3.0 — 2026-07-17
 
 - Introduced the three-layer Route Pack standard: study design, Protocol Profile, and executable workflow.

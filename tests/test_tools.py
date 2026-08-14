@@ -132,6 +132,49 @@ class RoutePackTests(unittest.TestCase):
             weighted_q30 = sum(row["q30_pct"] * row["bases"] for row in metrics) / expected["total_bases"]
             self.assertAlmostEqual(weighted_q30, expected["aggregate_q30_pct"], places=2)
 
+    def test_targeted_mutation_pack_runs_raw_qc_with_route_provenance(self) -> None:
+        manifest = self.PACK / "test/manifest.csv"
+        with tempfile.TemporaryDirectory() as destination:
+            result = run(
+                "skills/_shared/scripts/run_route.py",
+                "run",
+                "profiling-targeted-mutation",
+                "--stage",
+                "raw-qc",
+                "--manifest",
+                str(manifest),
+                "--outdir",
+                destination,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            provenance = json.loads((Path(destination) / "provenance/run-manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(provenance["route"], "profiling-targeted-mutation")
+            self.assertEqual(provenance["route_version"], "0.2.0")
+
+    def test_raw_qc_rejects_mismatched_mate_names(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "r1.fastq").write_text("@readA/1\nACGT\n+\nIIII\n", encoding="utf-8")
+            (root / "r2.fastq").write_text("@readB/2\nACGT\n+\nIIII\n", encoding="utf-8")
+            (root / "manifest.csv").write_text(
+                "sample_id,participant_id,group,batch,fastq_r1,fastq_r2\n"
+                "sample01,p01,case,batch01,r1.fastq,r2.fastq\n",
+                encoding="utf-8",
+            )
+            result = run(
+                "skills/_shared/scripts/run_route.py",
+                "run",
+                "screening-fragmentomics-wgs",
+                "--stage",
+                "raw-qc",
+                "--manifest",
+                str(root / "manifest.csv"),
+                "--outdir",
+                str(root / "out"),
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("paired FASTQ validation failed", result.stderr)
+
     def test_full_workflow_contains_core_fragmentomics(self) -> None:
         workflow = (self.PACK / "workflow/main.nf").read_text(encoding="utf-8")
         for command in ("finaletoolkit frag-length-bins", "finaletoolkit delfi", "finaletoolkit end-motifs", "finaletoolkit wps"):

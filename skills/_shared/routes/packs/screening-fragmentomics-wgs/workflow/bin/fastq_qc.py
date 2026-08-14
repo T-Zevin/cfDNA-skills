@@ -249,14 +249,39 @@ def bar_svg(rows: list[dict[str, object]]) -> str:
     return "\n".join(parts) + "\n"
 
 
-def markdown_report(rows: list[dict[str, object]], pair_status: dict[str, bool]) -> str:
+def paired_fastq_status(read1: Path, read2: Path, max_reads: int | None) -> tuple[bool, str]:
+    """Verify mate count and read-name concordance for a bounded FASTQ scan."""
+    inspected = 0
+    with open_text(read1) as first, open_text(read2) as second:
+        first_records = records(first, read1.name)
+        second_records = records(second, read2.name)
+        while max_reads is None or inspected < max_reads:
+            left = next(first_records, None)
+            right = next(second_records, None)
+            if left is None and right is None:
+                return True, f"{inspected:,} paired records matched"
+            if left is None or right is None:
+                return False, f"mate record-count mismatch after {inspected:,} pairs"
+            left_name = left[0].split()[0].removesuffix("/1")
+            right_name = right[0].split()[0].removesuffix("/2")
+            if left_name != right_name:
+                return False, f"read-name mismatch at pair {inspected + 1:,}"
+            inspected += 1
+    return True, f"{inspected:,} paired records matched (bounded scan)"
+
+
+def markdown_report(
+    rows: list[dict[str, object]],
+    pair_status: dict[str, tuple[bool, str]],
+    q30_threshold: float,
+) -> str:
     total_reads = sum(int(row["reads"]) for row in rows)
     total_bases = sum(int(row["bases"]) for row in rows)
     q30 = sum(float(row["q30_pct"]) * int(row["bases"]) for row in rows) / total_bases
     mean_q = sum(float(row["mean_phred"]) * int(row["bases"]) for row in rows) / total_bases
     samples = sorted(pair_status)
-    pair_gate = "PASS" if all(pair_status.values()) else "REVIEW"
-    q30_gate = "PASS" if q30 >= 75 else "REVIEW"
+    pair_gate = "PASS" if all(status for status, _ in pair_status.values()) else "REVIEW"
+    q30_gate = "PASS" if q30 >= q30_threshold else "REVIEW"
     lines = [
         "# FASTQ QC report",
         "",
@@ -269,8 +294,8 @@ def markdown_report(rows: list[dict[str, object]], pair_status: dict[str, bool])
         "",
         "| Gate | Status | Observed |",
         "|---|---|---|",
-        f"| Paired FASTQ record counts agree | {pair_gate} | {sum(pair_status.values())}/{len(pair_status)} samples |",
-        f"| Aggregate Q30 ≥ 75% | {q30_gate} | {q30:.2f}% |",
+        f"| Paired FASTQ names and record counts agree | {pair_gate} | {sum(status for status, _ in pair_status.values())}/{len(pair_status)} samples |",
+        f"| Aggregate Q30 ≥ {q30_threshold:g}% | {q30_gate} | {q30:.2f}% |",
         f"| Mean base quality | INFO | {mean_q:.2f} |",
         "",
         "## Sample metrics",
@@ -296,7 +321,13 @@ def markdown_report(rows: list[dict[str, object]], pair_status: dict[str, bool])
     return "\n".join(lines)
 
 
-def manuscript_text(rows: list[dict[str, object]], manifest_rows: list[dict[str, str]], max_reads: int | None) -> tuple[str, str]:
+def manuscript_text(
+    rows: list[dict[str, object]],
+    manifest_rows: list[dict[str, str]],
+    max_reads: int | None,
+    route_id: str,
+    route_version: str,
+) -> tuple[str, str]:
     groups = Counter(row["group"] for row in manifest_rows)
     total_reads = sum(int(row["reads"]) for row in rows)
     total_bases = sum(int(row["bases"]) for row in rows)
@@ -308,7 +339,7 @@ def manuscript_text(rows: list[dict[str, object]], manifest_rows: list[dict[str,
     methods = (
         "# Methods — raw FASTQ quality control\n\n"
         f"Paired-end FASTQ files from {len(manifest_rows)} samples ({group_text}) were evaluated with "
-        f"cfDNA Skills Route Pack `{ROUTE_ID}` v{ROUTE_VERSION}. The workflow parsed {scope}, verified "
+        f"cfDNA Skills Route Pack `{route_id}` v{route_version}. The workflow parsed {scope}, verified "
         "FASTQ record structure and mate-level record-count concordance, and calculated read count, base count, "
         "read-length distribution, GC and ambiguous-base fractions, mean Phred+33 quality, Q20, Q30, and "
         "per-cycle mean quality. Input files were linked to participant, group, and batch identifiers through a "
@@ -325,11 +356,18 @@ def manuscript_text(rows: list[dict[str, object]], manifest_rows: list[dict[str,
     return methods, results
 
 
-def run(manifest: Path, outdir: Path, max_reads: int | None) -> None:
+def run(
+    manifest: Path,
+    outdir: Path,
+    max_reads: int | None,
+    q30_threshold: float,
+    route_id: str,
+    route_version: str,
+) -> None:
     manifest_rows = load_manifest(manifest)
     metric_rows: list[dict[str, object]] = []
     inputs: list[dict[str, str]] = [{"path": manifest.name, "sha256": sha256(manifest)}]
-    pair_status: dict[str, bool] = {}
+    pair_status: dict[str, tuple[bool, str]] = {}
     seen_inputs: set[Path] = set()
     for sample in manifest_rows:
         sample_metrics: dict[str, dict[str, object]] = {}
@@ -349,27 +387,37 @@ def run(manifest: Path, outdir: Path, max_reads: int | None) -> None:
             if input_path not in seen_inputs:
                 inputs.append({"path": sample[field], "sha256": sha256(input_path)})
                 seen_inputs.add(input_path)
-        pair_status[sample["sample_id"]] = sample_metrics["R1"]["reads"] == sample_metrics["R2"]["reads"]
+        pair_status[sample["sample_id"]] = paired_fastq_status(
+            resolve_input(manifest, sample["fastq_r1"]),
+            resolve_input(manifest, sample["fastq_r2"]),
+            max_reads,
+        )
 
     directories = {name: outdir / name for name in ("qc", "figures", "reports", "manuscript", "provenance")}
     for directory in directories.values():
         directory.mkdir(parents=True, exist_ok=True)
     write_tsv(directories["qc"] / "fastq_qc.tsv", metric_rows)
     (directories["qc"] / "fastq_qc.json").write_text(
-        json.dumps({"route": ROUTE_ID, "version": ROUTE_VERSION, "samples": metric_rows}, indent=2) + "\n",
+        json.dumps({"route": route_id, "version": route_version, "samples": metric_rows}, indent=2) + "\n",
         encoding="utf-8",
     )
     (directories["figures"] / "per-cycle-mean-quality.svg").write_text(line_svg(metric_rows), encoding="utf-8")
     (directories["figures"] / "read-summary.svg").write_text(bar_svg(metric_rows), encoding="utf-8")
-    (directories["reports"] / "QC-report.md").write_text(markdown_report(metric_rows, pair_status), encoding="utf-8")
-    methods, results = manuscript_text(metric_rows, manifest_rows, max_reads)
+    (directories["reports"] / "QC-report.md").write_text(
+        markdown_report(metric_rows, pair_status, q30_threshold), encoding="utf-8"
+    )
+    methods, results = manuscript_text(metric_rows, manifest_rows, max_reads, route_id, route_version)
     (directories["manuscript"] / "Methods.md").write_text(methods, encoding="utf-8")
     (directories["manuscript"] / "Results.md").write_text(results, encoding="utf-8")
     provenance = {
-        "route": ROUTE_ID,
-        "route_version": ROUTE_VERSION,
+        "route": route_id,
+        "route_version": route_version,
         "stage": "raw-qc",
-        "parameters": {"max_reads_per_mate": max_reads},
+        "parameters": {
+            "max_reads_per_mate": max_reads,
+            "q30_threshold": q30_threshold,
+            "pairing_check": "read name plus record count",
+        },
         "inputs": inputs,
         "outputs": [
             "qc/fastq_qc.tsv",
@@ -384,6 +432,9 @@ def run(manifest: Path, outdir: Path, max_reads: int | None) -> None:
     (directories["provenance"] / "run-manifest.json").write_text(
         json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
     )
+    failures = [sample for sample, (passed, _) in pair_status.items() if not passed]
+    if failures:
+        raise FastqError(f"paired FASTQ validation failed for: {', '.join(sorted(failures))}")
 
 
 def main() -> int:
@@ -391,11 +442,23 @@ def main() -> int:
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--outdir", required=True, type=Path)
     parser.add_argument("--max-reads", type=int, default=None)
+    parser.add_argument("--q30-threshold", type=float, default=75.0)
+    parser.add_argument("--route-id", default=ROUTE_ID)
+    parser.add_argument("--route-version", default=ROUTE_VERSION)
     arguments = parser.parse_args()
     if arguments.max_reads is not None and arguments.max_reads < 1:
         parser.error("--max-reads must be positive")
+    if not 0 <= arguments.q30_threshold <= 100:
+        parser.error("--q30-threshold must be between 0 and 100")
     try:
-        run(arguments.manifest.resolve(), arguments.outdir.resolve(), arguments.max_reads)
+        run(
+            arguments.manifest.resolve(),
+            arguments.outdir.resolve(),
+            arguments.max_reads,
+            arguments.q30_threshold,
+            arguments.route_id,
+            arguments.route_version,
+        )
     except (OSError, FastqError, UnicodeError) as exc:
         print(f"FASTQ QC failed: {exc}", file=sys.stderr)
         return 2

@@ -10,6 +10,8 @@
 
 Specify target territory, variant classes, molecule-depth target, UMI consensus, error model, germline/CH filtering, limit-of-blank/detection, and confirmation rules. Report molecule support separately from raw read depth.
 
+Use the `profiling-targeted-mutation` Route Pack to collect the UMI library contract, paired plasma/WBC metadata, and output requirements. Its current maturity is design `protocol-locked`, lab `specified`, workflow `specified`: raw FASTQ QC is available, but a library-specific consensus/caller implementation must pass its own fixtures and reference checkpoints before a low-frequency variant report is claimed.
+
 ## CNV and tumor-fraction branch
 
 Specify genome build, bins, excluded regions, GC/mappability correction, reference panel, segmentation, ploidy, subclonality assumptions, and minimum usable signal. Treat low-signal estimates as interval-censored or below quantifiable range when appropriate.
